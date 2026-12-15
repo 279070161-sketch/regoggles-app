@@ -1,0 +1,50 @@
+:root {
+  /* Color roles shared by the mobile design and interactive prototype. */
+  --studio-accent: #8dc21f;
+  --studio-accent-hover: color-mix(in srgb, var(--studio-accent) 88%, var(--studio-white));
+  --studio-accent-pressed: color-mix(in srgb, var(--studio-accent) 88%, var(--studio-ink));
+  --studio-on-accent: var(--studio-ink);
+  --studio-accent-soft: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-white));
+  --studio-accent-line: color-mix(in srgb, var(--studio-accent) 35%, var(--studio-white));
+  --studio-white: #fff;
+  --studio-surface: #f2f3f0;
+  --studio-device-surface: #eef4f6;
+  --studio-page-surface: #f7f9f9;
+  --studio-panel: #e8eae6;
+  --studio-raised: #f9faf7;
+  --studio-ink: #171a19;
+  --studio-device-ink: #222a2f;
+  --studio-muted: #515953;
+  --studio-device-muted: #505b65;
+  --studio-caption-ink: #5c6972;
+  --studio-line: #cdd1cc;
+  --studio-nav-line: #eceeed;
+  --studio-camera: #151815;
+  --studio-camera-text: #fafcf7;
+  --studio-recording: #fb4c48;
+
+  /* Layout and control sizes in CSS pixels. */
+  --studio-space-xs: 4px;
+  --studio-space-sm: 8px;
+  --studio-space-md: 12px;
+  --studio-space-lg: 16px;
+  --studio-space-xl: 20px;
+  --studio-gutter: 17px;
+  --studio-radius-panel: 17px;
+  --studio-radius-control: 13px;
+  --studio-radius-sheet: 22px;
+  --studio-icon-size: 24px;
+  --studio-status-icon-size: 18px;
+  --studio-settings-icon-size: 22px;
+  --studio-touch-target: 44px;
+  --studio-nav-inset: env(safe-area-inset-bottom, 0px);
+  --studio-nav-height: calc(68px + var(--studio-nav-inset));
+  --studio-nav-bottom-space: calc(var(--studio-space-md) + var(--studio-nav-inset));
+
+  --studio-text-meta: 12px;
+  --studio-text-body: 14px;
+  --studio-text-section: 19px;
+  --studio-text-title: 26px;
+  --studio-weight-bold: 700;
+  --studio-motion-fast: 180ms;
+}

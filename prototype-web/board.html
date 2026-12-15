@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9faf7">
+  <title>全局画板 · reGoggles 原型</title>
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="project-nav.css">
+  <script defer src="board-data.js"></script>
+  <script defer src="board.js"></script>
+</head>
+<body>
+  <header class="board-header">
+    <div class="identity">
+      <span class="brand-mark" aria-hidden="true">re</span>
+      <div><p>reGoggles 原型</p><h1>全局画板</h1></div>
+    </div>
+    <div class="scope" role="group" aria-label="原型范围">
+      <button type="button" data-scope="all" aria-pressed="true">全部</button>
+      <button type="button" data-scope="app" aria-pressed="false">App</button>
+      <button type="button" data-scope="web" aria-pressed="false">Web</button>
+    </div>
+    <nav class="project-nav" aria-label="项目导航">
+      <a href="board.html" aria-current="page">全局画板</a>
+      <a href="index.html">交互原型</a>
+      <a href="mobile-design.html">设计稿</a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="画板导航">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜索页面" aria-label="搜索页面">
+      </label>
+      <div class="sidebar-body">
+        <div id="group-nav"></div>
+        <div id="search-results" hidden></div>
+      </div>
+      <div class="legend">
+        <h2>连线图例</h2>
+        <div><span class="legend-line"></span>页面跳转</div>
+        <div><span class="legend-line dashed"></span>返回、导航或条件分支</div>
+        <p>拖动平移 · 滚轮缩放</p>
+      </div>
+    </aside>
+    <section class="stage" aria-label="原型画板">
+      <div id="viewport" tabindex="0" aria-label="拖动平移，滚轮缩放。也可使用方向键、加号、减号和数字 0。">
+        <div id="world"></div>
+      </div>
+      <div class="stage-top">
+        <span id="board-count"></span>
+        <button id="toggle-lines" type="button" aria-pressed="true">显示连线</button>
+      </div>
+      <aside id="details" aria-label="页面与跳转" hidden></aside>
+      <div class="stage-bottom">
+        <div class="map-panel">
+          <canvas id="minimap" width="170" height="111" aria-hidden="true"></canvas>
+        </div>
+        <div class="zoom-row" aria-label="缩放控制">
+          <button id="zoom-out" type="button" aria-label="缩小">−</button>
+          <output id="zoom-value" aria-label="当前缩放"></output>
+          <button id="zoom-in" type="button" aria-label="放大">+</button>
+          <button id="fit" type="button">适应视图</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

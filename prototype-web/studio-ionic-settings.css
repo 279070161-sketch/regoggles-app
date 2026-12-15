@@ -1,0 +1,1184 @@
+/* Shared shell for Device Settings & OTA Firmware screens */
+.studio .device-settings-screen.studio-settings,
+.studio .ota-screen.studio-ota {
+  padding: 0;
+  background: var(--studio-page-surface);
+  color: var(--studio-device-ink);
+  overflow: hidden;
+}
+
+.studio .device-settings-screen.studio-settings.is-active,
+.studio .ota-screen.studio-ota.is-active {
+  display: flex;
+  flex-direction: column;
+  background: var(--studio-page-surface);
+}
+
+/* Unified Seamless Top Bar */
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head {
+  flex: none;
+  height: auto;
+  min-height: 54px;
+  padding: var(--studio-device-header-offset) var(--studio-gutter) var(--studio-space-sm);
+  display: grid;
+  grid-template-columns: var(--studio-touch-target) minmax(0, 1fr) var(--studio-touch-target);
+  align-items: center;
+  gap: var(--studio-space-sm);
+  background: var(--studio-page-surface);
+  border-bottom: 0;
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button {
+  width: var(--studio-touch-target);
+  height: var(--studio-touch-target);
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--studio-device-ink);
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button:hover {
+  background: var(--studio-device-surface);
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button .studio-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > div {
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  min-width: 0;
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head strong {
+  font-size: 17px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--studio-device-ink);
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head small {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--studio-caption-ink);
+}
+
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .studio-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Scroll Bodies */
+.studio .device-settings-screen.studio-settings .settings-scroll,
+.studio .ota-screen.studio-ota .ota-scroll {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px var(--studio-gutter) max(26px, var(--studio-nav-inset));
+  background: var(--studio-page-surface);
+  scrollbar-width: none;
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-scroll {
+  padding-top: 6px;
+}
+
+.studio .device-settings-screen.studio-settings .settings-scroll > *,
+.studio .ota-screen.studio-ota .ota-scroll > * {
+  flex: 0 0 auto;
+}
+
+.studio .device-settings-screen.studio-settings .settings-scroll::-webkit-scrollbar,
+.studio .ota-screen.studio-ota .ota-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Device Identity Card at top of main settings */
+.studio .device-settings-screen.studio-settings.is-subpage .settings-device-card {
+  display: none;
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card {
+  height: auto;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card img {
+  width: 74px;
+  height: 54px;
+  padding: 6px;
+  border-radius: 13px;
+  background: var(--studio-device-surface);
+  object-fit: contain;
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card > span {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card strong {
+  font-size: 16px;
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-device-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card small {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--studio-text-meta);
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .settings-device-card small i {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--studio-accent);
+}
+
+/* Main Menu & Sub-panel wrappers */
+.studio .device-settings-screen.studio-settings [data-settings-menu] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.studio .device-settings-screen.studio-settings [data-settings-panel] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio .device-settings-screen.studio-settings [data-settings-menu][hidden],
+.studio .device-settings-screen.studio-settings [data-settings-panel][hidden] {
+  display: none;
+}
+
+.studio .device-settings-screen.studio-settings .settings-group-title,
+.studio .device-settings-screen.studio-settings.is-subpage .settings-group-title {
+  margin: 2px 4px -2px;
+  font-size: var(--studio-text-meta);
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-caption-ink);
+}
+
+/* Grouped White List Cards */
+.studio .device-settings-screen.studio-settings .settings-list,
+.studio .device-settings-screen.studio-settings.is-subpage [data-settings-panel="info"] .settings-list,
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  overflow: hidden;
+  display: grid;
+}
+
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button,
+.studio .device-settings-screen.studio-settings .settings-list > button,
+.studio .device-settings-screen.studio-settings.is-subpage [data-settings-panel="info"] .settings-list > button {
+  width: 100%;
+  height: auto;
+  min-height: 54px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid #f0f3f4;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  text-align: left;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button:last-child,
+.studio .device-settings-screen.studio-settings .settings-list > button:last-child {
+  border-bottom: 0;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button:hover {
+  background: #f7fafb;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > .settings-row-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--studio-device-muted);
+  display: grid;
+  place-items: center;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > .settings-row-icon .studio-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button > b,
+.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--studio-text-body);
+  font-weight: 500;
+  color: var(--studio-device-ink);
+  text-align: left;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) b {
+  font-size: var(--studio-text-body);
+  font-weight: 500;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) small {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > em {
+  flex: 0 0 auto;
+  font-style: normal;
+  font-size: var(--studio-text-meta);
+  color: var(--studio-caption-ink);
+  white-space: nowrap;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > .studio-ota-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--studio-accent-soft);
+  color: var(--studio-on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > i {
+  display: grid;
+  place-items: center;
+  color: #9ba7ae;
+  flex: none;
+  font-size: 15px;
+}
+
+.studio .device-settings-screen.studio-settings .settings-list > button > i .studio-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Danger / Device Management Actions */
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button {
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-bottom: 1px solid #f0f3f4;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button:last-child {
+  border-bottom: 0;
+}
+
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button:hover {
+  background: #f7fafb;
+}
+
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button b {
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button[data-action="unpair-device"] b {
+  color: #b42d29;
+}
+
+/* Sub-panel: Device Info (unified grouped white list) */
+.studio .device-settings-screen.studio-settings [data-settings-panel="info"] .settings-group-title,
+.studio .device-settings-screen.studio-settings [data-settings-panel="wifi"] .settings-group-title,
+.studio .device-settings-screen.studio-settings [data-settings-panel="capture"] .settings-group-title {
+  display: none;
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  overflow: hidden;
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid > span {
+  min-height: 52px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid #f0f3f4;
+  border-radius: 0;
+  background: var(--studio-white);
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid > span:last-child {
+  border-bottom: 0;
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid small {
+  font-size: var(--studio-text-body);
+  font-weight: 500;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid strong {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--studio-caption-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sub-panel: Wi-Fi Preference (unified grouped white lists) */
+.studio .device-settings-screen.studio-settings .wifi-preference-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  gap: 12px;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-card > header b {
+  font-size: var(--studio-text-meta);
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-card > header small {
+  display: none;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-card > header em {
+  height: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--studio-accent-soft);
+  color: var(--studio-on-accent);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  overflow: hidden;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button {
+  min-height: 60px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid #f0f3f4;
+  border-radius: 0;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  text-align: left;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button:last-child {
+  border-bottom: 0;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button:hover {
+  background: #f7fafb;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active {
+  background: var(--studio-white);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button .studio-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--studio-device-muted);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active .studio-icon {
+  color: var(--studio-accent);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options strong {
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options small {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--studio-caption-ink);
+}
+
+/* Standard Radio indicator (circle with concentric dot when selected) */
+.studio .device-settings-screen.studio-settings .wifi-preference-options button > i {
+  position: static;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #c3ced4;
+  background: var(--studio-white);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: border-color var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button > i::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  transform: scale(0);
+  transition: transform var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active > i {
+  border-width: 2px;
+  border-color: var(--studio-accent);
+  background: var(--studio-white);
+}
+
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active > i::after {
+  transform: scale(1);
+}
+
+.studio .device-settings-screen.studio-settings .current-network {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+  padding: 12px 16px;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+}
+
+.studio .device-settings-screen.studio-settings .current-network small {
+  display: block;
+  font-size: 11px;
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .current-network strong {
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .current-network button {
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Sub-panel: Camera Form (unified grouped white list with inline option pills) */
+.studio .device-settings-screen.studio-settings .app-camera-form {
+  padding: 2px 0 0;
+  gap: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.studio-cam-list {
+  display: grid;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  overflow: hidden;
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-list > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f3f4;
+  font-size: var(--studio-text-body);
+  font-weight: 500;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-list > label:last-child {
+  border-bottom: 0;
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-list > label > span {
+  padding: 0;
+  white-space: nowrap;
+}
+
+.studio .device-settings-screen.studio-settings .app-camera-form select[hidden] {
+  display: none;
+}
+
+.studio-cam-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.studio-cam-segment button {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #e4ebee;
+  border-radius: 9px;
+  background: var(--studio-white);
+  color: var(--studio-caption-ink);
+  font-family: var(--studio-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio-cam-segment button:hover:not(.is-active) {
+  border-color: #cdd9de;
+  color: var(--studio-device-ink);
+}
+
+.studio-cam-segment button.is-active {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-device-ink);
+  font-weight: var(--studio-weight-bold);
+}
+
+.studio .device-settings-screen.studio-settings .app-camera-form .primary-button {
+  height: 48px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+}
+
+.studio .device-settings-screen.studio-settings .app-camera-form > p {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .app-camera-form > p:empty {
+  display: none;
+}
+
+/* Sub-panel: Capture Config (direct flat checklist, no awkward dropdown box) */
+.studio .device-settings-screen.studio-settings [data-settings-panel="capture"] .settings-list {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.studio .device-settings-screen.studio-settings .capture-config-row {
+  padding: 2px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.studio .device-settings-screen.studio-settings .capture-config-row > span {
+  display: grid;
+  gap: 4px;
+}
+
+.studio .device-settings-screen.studio-settings .capture-config-row b {
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-device-ink);
+}
+
+.studio .device-settings-screen.studio-settings .capture-config-row small {
+  display: block;
+  margin: 0;
+  font-size: var(--studio-text-meta);
+  line-height: 1.45;
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown {
+  margin: 0;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown summary {
+  display: none;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--studio-white);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+  cursor: pointer;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label + label {
+  border-top: 1px solid #f0f3f4;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Standard Checkbox indicator (rounded square with checkmark when checked) */
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label > .studio-check-circle {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid #c3ced4;
+  background: var(--studio-white);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label > .studio-check-circle .studio-icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  stroke: currentColor;
+  stroke-width: 10px;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options input:checked + .studio-check-circle {
+  border-color: transparent;
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options input:disabled + .studio-check-circle {
+  border-color: transparent;
+  background: #dde5e8;
+  color: #6e7c85;
+  opacity: 1;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label small {
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-caption-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   OTA FIRMWARE UPDATE SCREEN
+   ===================================================== */
+.studio .ota-screen.studio-ota .ota-hero {
+  margin: 0;
+  padding: 22px 18px 20px;
+  border: 0;
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-device-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.studio .ota-screen.studio-ota .ota-version-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.studio .ota-screen.studio-ota .ota-version-icon .studio-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.studio .ota-screen.studio-ota .ota-hero > small {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.studio .ota-screen.studio-ota .ota-hero h2 {
+  margin: 8px 0 4px;
+  font-size: 30px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--studio-device-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .ota-screen.studio-ota .ota-hero p {
+  margin: 0;
+  font-size: var(--studio-text-meta);
+  color: var(--studio-caption-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-notes,
+.studio .ota-screen.studio-ota .ota-checks,
+.studio .ota-screen.studio-ota .ota-progress {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+}
+
+.studio .ota-screen.studio-ota .ota-notes h3,
+.studio .ota-screen.studio-ota .ota-checks h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-device-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-notes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.studio .ota-screen.studio-ota .ota-notes li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--studio-device-muted);
+}
+
+.studio .ota-screen.studio-ota .ota-notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+}
+
+.studio .ota-screen.studio-ota .ota-checks {
+  display: grid;
+  gap: 10px;
+}
+
+.studio .ota-screen.studio-ota .ota-checks > span {
+  display: grid;
+  grid-template-columns: 24px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+}
+
+.studio .ota-screen.studio-ota .ota-checks > span > i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fdf6e3;
+  color: #b47812;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.studio .ota-screen.studio-ota .ota-checks > span.is-ready > i {
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent);
+}
+
+.studio .ota-screen.studio-ota .ota-checks > span > i .studio-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.studio .ota-screen.studio-ota .ota-checks b {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--studio-device-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-checks em {
+  font-style: normal;
+  font-size: var(--studio-text-meta);
+  color: var(--studio-caption-ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .ota-screen.studio-ota .ota-progress {
+  display: grid;
+  gap: 10px;
+}
+
+.studio .ota-screen.studio-ota .ota-progress[hidden] {
+  display: none;
+}
+
+.studio .ota-screen.studio-ota .ota-progress header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--studio-text-body);
+}
+
+.studio .ota-screen.studio-ota .ota-progress > i {
+  display: block;
+  height: 7px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  overflow: hidden;
+}
+
+.studio .ota-screen.studio-ota .ota-progress > i > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--studio-accent);
+}
+
+.studio .ota-screen.studio-ota .ota-progress > p {
+  margin: 0;
+  font-size: var(--studio-text-meta);
+  color: var(--studio-caption-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-progress > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.studio .ota-screen.studio-ota .ota-progress > div span {
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--studio-device-surface);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--studio-caption-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-progress > div span.is-active {
+  background: var(--studio-accent-soft);
+  color: var(--studio-on-accent);
+}
+
+.studio .ota-screen.studio-ota .ota-primary {
+  width: 100%;
+  height: 48px;
+  margin: 2px 0 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  font-family: var(--studio-font);
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+}
+
+.studio .ota-screen.studio-ota .ota-primary:disabled {
+  background: var(--studio-device-surface);
+  color: var(--studio-caption-ink);
+  cursor: default;
+}
+
+.studio .ota-screen.studio-ota:has(.ota-progress:not([hidden])) .ota-local {
+  display: none;
+}
+
+.studio .ota-screen.studio-ota .ota-local {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+}
+
+.studio .ota-screen.studio-ota .ota-warning {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--studio-caption-ink);
+}
+
+/* =====================================================
+   MINI SHEETS: RENAME DEVICE & MESSAGE PROMPTS
+   ===================================================== */
+.studio #rename-sheet,
+.studio #message-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  z-index: 28;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 10px var(--studio-gutter) max(22px, var(--studio-nav-inset));
+  border-radius: var(--studio-radius-sheet) var(--studio-radius-sheet) 0 0;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  box-shadow: 0 -10px 32px rgba(23, 26, 25, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  animation: studio-sheet-rise 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio #rename-sheet[hidden],
+.studio #message-sheet[hidden] {
+  display: none;
+}
+
+.studio.studio-card-embed #rename-sheet,
+.studio.studio-card-embed #message-sheet {
+  animation: none;
+}
+
+.studio #rename-sheet .sheet-handle,
+.studio #message-sheet .sheet-handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 2px;
+  border-radius: 999px;
+  background: #d2dbe0;
+}
+
+.studio #rename-sheet h3,
+.studio #message-sheet h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--studio-device-ink);
+}
+
+.studio #rename-sheet p,
+.studio #message-sheet p {
+  margin: -4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--studio-caption-ink);
+}
+
+.studio #rename-sheet input {
+  width: 100%;
+  height: 46px;
+  margin: 2px 0;
+  padding: 0 14px;
+  border: 1.5px solid transparent;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  outline: none;
+}
+
+.studio #rename-sheet input:focus {
+  background: var(--studio-white);
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+.studio #rename-sheet > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.studio #rename-sheet .secondary-button {
+  height: 46px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+}
+
+.studio #rename-sheet .primary-button,
+.studio #message-sheet .primary-button {
+  width: 100%;
+  height: 46px;
+  margin: 4px 0 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: var(--studio-weight-bold);
+}
+
+.studio #rename-sheet .primary-button {
+  margin-top: 0;
+}

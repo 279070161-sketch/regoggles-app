@@ -1,0 +1,50 @@
+.studio .studio-ionic {
+  --ion-font-family: var(--studio-font);
+  --ion-color-primary: var(--studio-accent);
+  --ion-color-primary-tint: var(--studio-accent-hover);
+  --ion-color-primary-shade: var(--studio-accent-pressed);
+  --ion-color-primary-contrast: var(--studio-on-accent);
+  --ion-background-color: var(--studio-white);
+  --ion-text-color: var(--studio-device-ink);
+}
+
+.studio .studio-ionic.screen.is-active { background: var(--studio-page-surface); }
+
+.studio .studio-ionic ion-button.button-solid::part(native):active::after {
+  background: var(--ion-color-primary-shade);
+  opacity: 1;
+}
+
+.studio .studio-ionic ion-button::part(native):focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: -3px;
+}
+
+.studio-ionic-segment {
+  --background: var(--studio-device-surface);
+  font-family: var(--studio-font);
+}
+
+.studio-ionic-segment ion-segment-button {
+  --indicator-color: var(--studio-white);
+  --color: var(--studio-device-muted);
+  --color-checked: var(--studio-device-ink);
+  --border-color: transparent;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  min-width: 0;
+  flex: 1 1 0;
+  font-family: inherit;
+  text-transform: none;
+}
+
+.studio-ionic-segment-label { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.studio-ionic-segment-label .studio-icon { width: 16px; height: 16px; }
+
+.studio-ionic-list {
+  display: block;
+  overflow: hidden;
+  background: var(--studio-white);
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+}

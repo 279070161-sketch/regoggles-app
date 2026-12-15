@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>reGoggles · 风格探索实验室 (4 种设计方法对照)</title>
+  <link rel="stylesheet" href="style-lab.css">
+  <script defer src="style-lab.js"></script>
+</head>
+<body>
+  <header class="lab-topbar">
+    <div class="lab-brand">
+      <span class="lab-badge">STYLE LAB</span>
+      <div>
+        <h1>reGoggles 视觉风格探索</h1>
+        <p>4 种截然不同的设计方法 × 3 个典型页面（结构、排版、材质、交互隐喻均独立重构）</p>
+      </div>
+    </div>
+    <div class="lab-actions">
+      <div class="screen-switcher" role="tablist" aria-label="切换典型页面">
+        <button class="sw-btn is-active" data-screen="console" role="tab" aria-selected="true">01 设备控制台</button>
+        <button class="sw-btn" data-screen="live" role="tab" aria-selected="false">02 实时预览</button>
+        <button class="sw-btn" data-screen="files" role="tab" aria-selected="false">03 文件管理</button>
+      </div>
+      <a class="back-link" href="index.html">原交互原型 ↗</a>
+    </div>
+  </header>
+
+  <main class="lab-stage">
+    <div class="stage-hint">
+      <span>提示：每个手机画框内均可直接点击交互（切换镜头、模拟录制、筛选文件、查看详情）。</span>
+      <span id="active-screen-desc"></span>
+    </div>
+    <section class="styles-grid" id="styles-grid" aria-label="四种风格对照"></section>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,426 @@
+/* Final hierarchy corrections for the editable device-detail scope. */
+.device-drawer .capture-config{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+  height:auto;
+  margin:8px 0 0;
+  padding:12px 0 16px;
+  border:0;
+}
+.device-drawer .capture-config-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.device-drawer .capture-config-label{font-size:12px;font-weight:700;color:#39443c}
+.device-drawer .capture-required-note{margin:0;color:#7a837c;font-size:13px;line-height:1.5}
+.device-drawer .capture-required-note strong{color:#4d554f}
+.device-drawer .capture-config .setting-chip-row{display:flex;justify-content:flex-start;gap:10px}
+.device-drawer .capture-config .setting-chip-row button{min-width:82px;margin:0}
+.device-drawer .standalone-setting-list{margin-top:18px;border-top:0}
+.device-drawer .standalone-setting-list button{border-top:0}
+.device-drawer .standalone-setting-list button+button{margin-top:8px}
+.device-drawer .detail-save-area>small{display:none}
+.device-drawer .standalone-setting-list small{font-size:13px;line-height:1.45}
+.device-drawer .setting-page-back{display:grid;place-items:center;width:44px;height:44px;margin:0 0 16px}
+.device-drawer .setting-page-back svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.device-drawer .drawer-setting-page p{max-width:620px;font-size:14px;line-height:1.65}
+.device-drawer .firmware-release{max-width:620px;margin-top:20px;padding:20px;border:1px solid #dce4d8;border-radius:8px;background:#f8faf5}
+.device-drawer .firmware-release[hidden],.device-drawer .firmware-status[hidden]{display:none}
+.device-drawer .firmware-release>div{display:flex;align-items:center;gap:12px}.device-drawer .firmware-release strong{font-size:19px}.device-drawer .firmware-release span{color:#628d0d;font-size:13px}.device-drawer .firmware-release p{margin:10px 0 18px}
+.device-drawer .firmware-status{max-width:620px;margin-top:18px;font-size:14px}.device-drawer .firmware-status>div{height:8px;margin:10px 0;background:#e7ece4;border-radius:5px;overflow:hidden}.device-drawer .firmware-status i{display:block;width:0;height:100%;background:#8fc31f;transition:width .25s}.device-drawer .firmware-status small{font-size:13px}
+.device-settings-screen .capture-config-row>span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.device-settings-screen .capture-config-row small{margin:0;font-size:9px}
+.device-settings-screen .capture-config{justify-content:flex-start;margin:12px 0 0;padding:0;border:0}
+.video-feed img,.video-viewport.is-dual .video-feed img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:1;filter:none;transform:none;padding:0}
+.video-feed .feed-label,.video-feed .focus-reticle{z-index:2}
+
+/* Folder navigation is an icon-only affordance; give it a clear touch target. */
+.device-drawer .drawer-file-back{width:42px;height:42px}
+.device-drawer .drawer-file-back svg{width:28px;height:28px}
+
+/* A multimodal capture is a folder: show its six actual files instead of a hero-only cover. */
+.device-drawer .drawer-folder-summary{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:2px 0 12px;
+  padding:10px;
+  border:1px solid #e0e6e0;
+  border-radius:8px;
+  background:#f8faf7;
+}
+.device-drawer .drawer-folder-summary img{
+  width:72px;
+  height:52px;
+  border-radius:5px;
+  object-fit:cover;
+}
+.device-drawer .drawer-folder-summary strong,
+.device-drawer .drawer-folder-summary small{display:block}
+.device-drawer .drawer-folder-summary strong{font-size:13px;color:#29322d}
+.device-drawer .drawer-folder-summary small{margin-top:3px;font-size:10px;color:#718076}
+.device-drawer .drawer-folder-file-list{
+  margin:12px 0;
+  border:1px solid #e0e6e0;
+  border-radius:8px;
+  overflow:hidden;
+}
+.device-drawer .drawer-folder-file-list button{
+  width:100%;
+  min-height:57px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 18px;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border:0;
+  border-bottom:1px solid #e8ece8;
+  background:#fff;
+  color:#364038;
+  text-align:left;
+  cursor:pointer;
+}
+.device-drawer .drawer-folder-file-list button:last-child{border-bottom:0}
+.device-drawer .drawer-folder-file-row{display:flex;align-items:center;border-bottom:1px solid #e8ece8}
+.device-drawer .drawer-folder-file-row:last-child{border-bottom:0}
+.device-drawer .drawer-folder-file-row.is-selected{background:#f6faee}
+.device-drawer .drawer-folder-file-row input{flex:none;width:18px;height:18px;margin:0 0 0 14px;accent-color:#8fc31f;cursor:pointer}
+.device-drawer .drawer-folder-file-row button{flex:1;min-width:0;border-bottom:0}
+.device-drawer .drawer-folder-file-list button:hover{background:#f6faee}
+.device-drawer .drawer-folder-file-list span{min-width:0;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.device-drawer .drawer-folder-file-list span small{display:block;margin-top:3px;color:#768178;font-size:10px;font-weight:500}
+.device-drawer .drawer-folder-file-list em{font-size:20px;color:#99a39b;font-style:normal;text-align:right}
+.device-drawer .file-type-badge{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:31px;
+  border-radius:4px;
+  background:#edf3e8;
+  color:#5d870d;
+  font-size:9px;
+  letter-spacing:.04em;
+}
+.device-drawer .drawer-data-preview{
+  min-height:178px;
+  margin:2px 0 10px;
+  padding:13px;
+  border:1px solid #dce5d8;
+  border-radius:8px;
+  background:#f8faf7;
+}
+.device-drawer .drawer-data-preview>span{display:block;margin-bottom:10px;color:#5d870d;font-size:10px;font-weight:800;letter-spacing:.08em}
+.device-drawer .drawer-data-preview pre{
+  margin:0;
+  overflow:auto;
+  color:#4e5a51;
+  font:10px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+}
+.device-drawer .drawer-folder-summary[hidden],
+.device-drawer .drawer-folder-file-list[hidden],
+.device-drawer .drawer-data-preview[hidden]{display:none}
+.files-device-switch{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:8px 12px;border:1px solid #dce3dc;border-radius:9px;background:#fff;color:#25322a;font:inherit;cursor:pointer}
+.files-screen .export-filters{border-top:0;display:flex;margin:0 0 8px;padding:0}
+.files-screen .export-filters button{min-height:30px}
+.folder-select-row{display:flex;align-items:center;gap:8px}
+.folder-select-row input{width:18px;height:18px;flex:none;accent-color:#5d860a}
+.folder-select-row button{flex:1;min-width:0}
+.files-screen [hidden]{display:none!important}
+:root[lang|="zh"] .eyebrow {
+  display: none !important;
+}
+.files-screen .files-selection-header {
+  justify-content: flex-end;
+}
+.skip-wifi-button {
+  display: block;
+  margin: 8px auto 0;
+  padding: 0 16px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #4f750a;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.live-preview-screen .preview-mode-tabs,
+[data-screen="live-preview"] .preview-mode-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-flow: column;
+  align-items: stretch;
+}
+[data-screen="live-preview"] .preview-mode-tabs button {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  white-space: nowrap;
+}
+.capture-parameters-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #25322a;
+  cursor: pointer;
+}
+.preview-parameters-icon {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #414c44;
+  cursor: pointer;
+}
+.preview-parameters-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+[data-settings-menu] { margin-top: 16px; }
+[data-settings-menu] .settings-list button { min-height: 48px; }
+.skip-wifi-button { font-size: 13px; }
+.device-settings-screen .settings-scroll {
+  background: #fff;
+  padding: 20px 18px 32px;
+}
+.device-settings-screen .settings-device-card {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 8px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+.device-settings-screen .settings-device-card img {
+  width: 180px;
+  max-width: 100%;
+  height: 136px;
+  padding: 20px;
+  border-radius: 24px;
+  background: #f5f6f5;
+  object-fit: contain;
+}
+.device-settings-screen .settings-device-card > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.device-settings-screen .settings-device-card strong { font-size: 15px; }
+.device-settings-screen .settings-device-card small { margin: 0; font-size: 10px; }
+.device-settings-screen [data-settings-menu] .settings-list {
+  border: 0;
+  border-radius: 16px;
+  background: #f5f6f5;
+}
+.device-settings-screen [data-settings-menu] .settings-list button {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 16px;
+  background: transparent;
+}
+.device-settings-screen [data-settings-menu] .settings-list b { font-size: 13px; }
+.device-settings-screen [data-settings-menu] .settings-list button > i { font-size: 20px; line-height: 1; }
+.device-settings-screen .settings-primary-actions {
+  margin-top: 22px;
+  border: 0;
+  background: transparent;
+}
+.device-settings-screen .settings-primary-actions button {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: #b63834;
+}
+.device-settings-screen .settings-primary-actions button b {
+  color: inherit;
+  font-size: 12px;
+}
+.device-settings-screen .settings-page-head strong { font-size: 18px; }
+.device-settings-screen .settings-page-head small { font-size: 11px; }
+.device-settings-screen .settings-device-card { padding: 20px 0 22px; }
+.device-settings-screen [data-settings-menu] { margin-top: 0; }
+.device-settings-screen [data-settings-menu] .settings-list button {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 18px;
+}
+.device-settings-screen [data-settings-menu] .settings-list b { font-size: 14px; font-weight: 500; }
+.device-settings-screen .settings-primary-actions { margin-top: 24px; }
+.device-settings-screen .settings-primary-actions button { height: 48px; padding: 0 18px; }
+.device-settings-screen .settings-primary-actions button b { font-size: 13px; font-weight: 500; }
+.device-settings-screen.is-subpage .settings-device-card,
+.device-settings-screen.is-subpage .settings-page-head small { display: none; }
+.device-settings-screen.is-subpage .settings-scroll { padding-top: 20px; }
+.device-settings-screen.is-subpage .settings-group-title {
+  font-size: 12px;
+  letter-spacing: 0;
+  margin: 0 0 10px 2px;
+}
+.device-settings-screen.is-subpage [data-settings-panel="info"] .settings-list {
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: #f5f6f5;
+}
+.device-settings-screen.is-subpage [data-settings-panel="info"] .settings-list > button {
+  height: 58px;
+  padding: 0 16px;
+  background: transparent;
+}
+.device-settings-screen.is-subpage [data-settings-panel="info"] .settings-list b { font-size: 13px; }
+.device-settings-screen.is-subpage [data-settings-panel="info"] .settings-list small { font-size: 10px; }
+.device-settings-screen.is-subpage [data-settings-panel="info"] .settings-list em { font-size: 11px; }
+.device-settings-screen.is-subpage .settings-info-grid {
+  display: block;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  background: #f5f6f5;
+}
+.device-settings-screen.is-subpage .settings-info-grid span {
+  min-height: 54px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-right: 0;
+  border-bottom: 1px solid #e5e8e5;
+}
+.device-settings-screen.is-subpage .settings-info-grid span:last-child { border-bottom: 0; }
+.device-settings-screen.is-subpage .settings-info-grid small { font-size: 13px; color: #303832; }
+.device-settings-screen.is-subpage .settings-info-grid strong { margin: 0; font-size: 12px; font-weight: 400; color: #7f8881; }
+.device-switch-sheet { min-height: 0; padding-bottom: 24px; }
+.files-screen #files-device-switch-slot { flex: 0 0 auto; }
+.files-screen .connected-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 12px 18px 8px;
+}
+.files-screen .connected-head > .icon-button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+.files-screen .connected-head > .icon-button img { display: block; width: 27px; height: 27px; }
+.files-screen .file-filter-section { padding: 8px 18px 6px; }
+.files-screen .export-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 10px;
+  padding: 4px;
+  border: 1px solid #e0e5e0;
+  border-radius: 10px;
+  background: #edf0ed;
+}
+.files-screen .export-filters button {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #68736b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.files-screen .export-filters button.is-active { background: #fff; color: #263029; box-shadow: 0 1px 4px #24311e14; }
+.files-screen .files-filter-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.files-screen .files-filter-row .file-filters { flex: 1; min-width: 0; }
+.files-screen .files-selection-header { width: auto; height: auto; padding: 0; flex: 0 0 auto; }
+.files-screen .files-selection-header button { min-height: 32px; padding: 0 8px; font-size: 11px; }
+.device-settings-screen .capture-config-row { min-height: 0; padding: 16px; }
+.device-settings-screen .capture-config-row > span { display: grid; gap: 4px; }
+.device-settings-screen .capture-config-row b { font-size: 13px; }
+.device-settings-screen .capture-config-row small { font-size: 10px; line-height: 1.4; color: #818b83; }
+.device-settings-screen .capture-dropdown { position: relative; margin-top: 14px; }
+.device-settings-screen .capture-dropdown summary {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  background: #fff;
+  color: #344039;
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.device-settings-screen .capture-dropdown summary::-webkit-details-marker { display: none; }
+.device-settings-screen .capture-dropdown summary i { font-style: normal; font-size: 20px; color: #78847a; transition: transform .15s; }
+.device-settings-screen .capture-dropdown[open] summary i { transform: rotate(180deg); }
+.device-settings-screen .capture-dropdown-options {
+  margin-top: 6px;
+  padding: 4px 0;
+  border: 1px solid #dfe5df;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 20px #26322212;
+}
+.device-settings-screen .capture-dropdown-options label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  color: #344039;
+  font-size: 12px;
+  cursor: pointer;
+}
+.device-settings-screen .capture-dropdown-options label + label { border-top: 1px solid #edf0ed; }
+.device-settings-screen .capture-dropdown-options input { width: 17px; height: 17px; padding: 0; accent-color: #8fc31f; }
+.device-settings-screen .capture-dropdown-options label span { display: flex; justify-content: space-between; align-items: center; flex: 1; }
+.device-settings-screen .capture-dropdown-options label small { margin: 0; }
+.file-wifi-prompt { text-align: left; }
+.file-wifi-prompt h3 { margin: 0 0 8px; font-size: 17px; }
+.file-wifi-prompt p { margin: 0; font-size: 12px; line-height: 1.5; color: #78847a; }
+.file-wifi-prompt .file-wifi-prompt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.file-wifi-prompt .file-wifi-prompt-actions button { width: 100%; height: 44px; margin: 0; }
+.files-screen .file-list:has(.files-empty-state:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.files-screen .files-empty-state {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px 24px;
+  text-align: center;
+}
+.files-screen .files-empty-state[hidden] { display: none; }
+.files-screen .files-empty-state svg { width: 88px; height: 88px; margin-bottom: 4px; }
+.files-screen .files-empty-state strong { font-size: 14px; color: #344039; }
+.files-screen .files-empty-state span { font-size: 11px; color: #8b958d; }
+
+.device-settings-screen .app-camera-form{display:grid;gap:16px;padding:18px;background:#f6f8f5;border-radius:14px}
+.app-camera-form label{display:grid;gap:8px;color:#455148;font-size:13px}
+.app-camera-form select{width:100%;height:44px;padding:0 12px;border:1px solid #dfe5df;border-radius:8px;background:#fff;color:#303a32;font:inherit}
+.app-camera-form>p{min-height:18px;margin:0;color:#628b0f;font-size:12px}

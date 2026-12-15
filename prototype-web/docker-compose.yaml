@@ -1,0 +1,8 @@
+services:
+  regoggles-prototype:
+    build: .
+    image: regoggles-prototype:latest
+    container_name: regoggles-prototype
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -1,0 +1,35 @@
+/* Repository-faithful preview overrides.
+   Sources: app_colors.dart, app_spacing.dart, app_typography.dart,
+   console_page.dart, sensecraft_login_page.dart, glasses_connect_sheet.dart. */
+:root{--green:#111}
+.preview-shell{display:block;min-height:100vh;padding:44px 0;background:#ecefeb}
+.device-column{width:390px;margin:0 auto}
+.phone{height:844px;border-radius:16px}
+.login-layout{padding-top:64px}
+.brand-mark{width:88px;height:88px;background:#fff;border-radius:0;box-shadow:none;border:0}
+.glasses-glyph{position:relative;display:inline-block;width:52px;height:30px;background:linear-gradient(#111,#111) center 14px/10px 3px no-repeat}
+.glasses-glyph:before,.glasses-glyph:after{content:"";position:absolute;top:7px;width:20px;height:17px;border:3px solid #111;border-radius:8px}
+.glasses-glyph:before{left:1px}.glasses-glyph:after{right:1px}
+.login-layout h2{font-size:24px;line-height:30px;font-weight:500;letter-spacing:-.5px;margin-top:12px}
+.login-intro{font-size:12px;line-height:18px;max-width:286px;margin:0 auto 22px}
+.divider.first{margin:0 0 12px}.provider-stack{gap:8px}
+.provider-button{height:48px;border-radius:8px;font-size:14px}.divider{margin:20px 0 12px}
+.primary-button{background:#111;border-color:#111}.top-text-button{font-size:14px;color:#6b7280}.legal a{color:#111}
+.app-screen{padding-top:34px;background:#f7f7f7}
+.compact-header{height:48px;padding:0 8px 0 4px}.header-text-button{height:40px;border:0;background:transparent;color:#111;padding:0 12px;font-size:14px;font-weight:500}
+.empty-console{position:absolute;inset:82px 0 72px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.empty-glasses{width:72px;height:42px;margin-bottom:16px;background:linear-gradient(#111,#111) center 19px/14px 3px no-repeat}
+.empty-glasses:before,.empty-glasses:after{width:28px;height:24px;border-width:3px;border-radius:10px}
+.empty-console h3{font-size:16px;margin:0 0 8px;font-weight:500}.empty-console p{font-size:14px;line-height:20px;margin:0;max-width:270px}
+.connected-console{background:#f7f7f7;color:#2d3238;padding-bottom:72px}
+.connected-head{height:58px;padding:6px 16px}.device-switch{color:#2d3238}.device-switch small,.device-switch b{color:#6b7280}.online-dot{background:#111}
+.live-stage{height:365px;margin:0 16px;background:radial-gradient(circle at 50% 20%,#1c1e22,#0e0f12);border:0;border-radius:16px}
+.live-stage>img{width:350px}.live-image{inset:82px 58px;background:linear-gradient(135deg,#2b3536,#1b2125)}
+.capture-grid{grid-template-columns:repeat(4,1fr);margin:12px 8px;gap:0;align-items:end}
+.capture-grid button{height:auto;background:transparent;border:0;color:#6b7280;border-radius:50%;font-size:12px;gap:8px}
+.capture-grid button span{width:52px;height:52px;margin:auto;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 2px 8px #0002;font-size:22px}
+.capture-grid button.capture-primary span{width:72px;height:72px;background:#111;color:#fff}
+.capture-grid button:hover{background:transparent}.device-toast{color:#149b64}
+.scan-rings{background:#f7f7f7}.scan-rings:after{border-color:#111}.scan-progress span{border-top-color:#111}
+.device-result b{background:#111}.success-mark{background:#e6f4ee;color:#149b64}
+@media(max-width:860px){.preview-shell{padding:0}.device-column,.phone{width:100%}.phone{height:100svh;border-radius:0}}

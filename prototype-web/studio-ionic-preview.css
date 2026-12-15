@@ -1,0 +1,634 @@
+.studio .live-preview-screen.studio-live {
+  padding: 0;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  overflow: hidden;
+}
+
+.studio .live-preview-screen.studio-live.is-active {
+  display: flex;
+  flex-direction: column;
+  background: var(--studio-white);
+}
+
+/* Header aligned with Console & Files top surface */
+.studio .live-preview-screen.studio-live .live-preview-head {
+  flex: none;
+  height: auto;
+  min-height: 54px;
+  padding: var(--studio-device-header-offset) var(--studio-gutter) var(--studio-space-sm);
+  display: grid;
+  grid-template-columns: var(--studio-touch-target) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--studio-space-sm);
+  background: var(--studio-white);
+  border-bottom: 0;
+}
+
+.studio .live-preview-screen.studio-live .preview-back {
+  width: var(--studio-touch-target);
+  height: var(--studio-touch-target);
+  margin-left: -10px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--studio-device-ink);
+  background: transparent;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .preview-back:hover {
+  background: var(--studio-device-surface);
+}
+
+.studio .live-preview-screen.studio-live .preview-back .studio-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.studio .live-preview-screen.studio-live .live-preview-head>div {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  min-width: 0;
+}
+
+.studio .live-preview-screen.studio-live .live-preview-head strong {
+  font-size: 18px;
+  font-weight: var(--studio-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--studio-device-ink);
+}
+
+.studio .live-preview-screen.studio-live .live-preview-head small {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--studio-caption-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio .live-preview-screen.studio-live .preview-parameters-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+  box-shadow: none;
+  white-space: nowrap;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .preview-parameters-icon:hover {
+  background: #e1ecee;
+}
+
+.studio .live-preview-screen.studio-live .preview-parameters-icon .studio-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--studio-device-muted);
+}
+
+/* Main scroll area */
+.studio-live-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-md);
+  padding: var(--studio-space-md) var(--studio-gutter) var(--studio-space-md);
+  scrollbar-width: none;
+}
+
+.studio-live-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ionic Segment for Camera Modes */
+.ionic-preview-modes {
+  margin: 0;
+  flex: none;
+}
+
+.ionic-preview-modes ion-segment-button {
+  min-height: 38px;
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+}
+
+/* Camera Viewport: expands cleanly to fill available vertical space */
+.studio .live-preview-screen.studio-live .video-viewport {
+  flex: 1 1 auto;
+  min-height: 380px;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-camera);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.studio .live-preview-screen.studio-live .video-viewport.is-dual {
+  min-height: 360px;
+  height: auto;
+}
+
+.studio .live-preview-screen.studio-live .video-feed {
+  background: var(--studio-camera);
+}
+
+.studio .live-preview-screen.studio-live .video-feed+.video-feed {
+  border-left: 1px solid rgba(250, 252, 247, 0.16);
+}
+
+.studio .live-preview-screen.studio-live .video-feed img {
+  opacity: 0.94;
+  filter: none;
+  transform: none;
+}
+
+.studio .live-preview-screen.studio-live .video-viewport.is-dual .video-feed img {
+  object-fit: cover;
+  padding: 0;
+}
+
+.studio .live-preview-screen.studio-live .feed-label {
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(21, 24, 21, 0.62);
+  backdrop-filter: blur(10px);
+  color: var(--studio-camera-text);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.studio .live-preview-screen.studio-live .focus-reticle {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(250, 252, 247, 0.34);
+  border-radius: 8px;
+}
+
+.studio .live-preview-screen.studio-live .focus-reticle::before,
+.studio .live-preview-screen.studio-live .focus-reticle::after {
+  background: rgba(250, 252, 247, 0.55);
+}
+
+.studio .live-preview-screen.studio-live .stream-status {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 34px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 12px;
+  background: rgba(21, 24, 21, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--studio-camera-text);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .live-preview-screen.studio-live .stream-status i {
+  width: 7px;
+  height: 7px;
+  background: var(--studio-accent);
+  box-shadow: 0 0 6px var(--studio-accent);
+}
+
+.studio .live-preview-screen.studio-live .stream-status b {
+  font-weight: 600;
+  color: rgba(250, 252, 247, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .live-preview-screen.studio-live .recording-badge {
+  top: 12px;
+  right: 12px;
+  height: 28px;
+  padding: 0 10px;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(21, 24, 21, 0.78);
+  backdrop-filter: blur(10px);
+  color: var(--studio-camera-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.studio .live-preview-screen.studio-live .recording-badge i {
+  width: 7px;
+  height: 7px;
+  background: var(--studio-recording);
+}
+
+.studio .live-preview-screen.studio-live .recording-badge b {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .live-preview-screen.studio-live .photo-feedback b {
+  width: 44px;
+  height: 44px;
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  font-size: 20px;
+}
+
+.studio .live-preview-screen.studio-live .photo-feedback span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(21, 24, 21, 0.84);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Wi-Fi Required Overlay inside dark camera surface */
+.studio .live-preview-screen.studio-live .wifi-required {
+  padding: 26px 22px;
+  background: radial-gradient(ellipse 90% 70% at 50% 38%, #28302b 0%, #171b18 65%, #121513 100%);
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live .wifi-required-icon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(141, 194, 31, 0.16);
+  color: var(--studio-accent);
+}
+
+.studio .live-preview-screen.studio-live .wifi-required-icon::before,
+.studio .live-preview-screen.studio-live .wifi-required-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(141, 194, 31, 0.45);
+  opacity: 0;
+  animation: studio-wifi-ripple 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.studio .live-preview-screen.studio-live .wifi-required-icon::after {
+  animation-delay: 1.3s;
+}
+
+@keyframes studio-wifi-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: scale(1.72);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .studio .live-preview-screen.studio-live .wifi-required-icon::before,
+  .studio .live-preview-screen.studio-live .wifi-required-icon::after {
+    animation: none;
+  }
+}
+
+.studio .live-preview-screen.studio-live .wifi-required-icon .studio-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.studio .live-preview-screen.studio-live .wifi-required strong {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live .wifi-required p {
+  width: auto;
+  max-width: 240px;
+  margin: 7px 0 20px;
+  font-size: var(--studio-text-meta);
+  line-height: 1.5;
+  color: rgba(250, 252, 247, 0.72);
+}
+
+.studio .live-preview-screen.studio-live .wifi-required .studio-wifi-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 164px;
+  height: var(--studio-touch-target);
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: var(--studio-weight-bold);
+  cursor: pointer;
+  transition: background var(--studio-motion-fast) ease, transform var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .wifi-required .studio-wifi-cta:hover {
+  background: var(--studio-accent-hover);
+}
+
+.studio .live-preview-screen.studio-live .wifi-required .studio-wifi-cta:active {
+  transform: scale(0.97);
+}
+
+/* Dim inactive telemetry & capture deck while Wi-Fi is offline */
+.studio .live-preview-screen.studio-live.is-wifi-offline .preview-information,
+.studio .live-preview-screen.studio-live.is-wifi-offline .preview-control-bar {
+  opacity: 0.42;
+  transition: opacity var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live.is-wifi-offline .stream-status {
+  display: none;
+}
+
+/* Dual camera hint */
+.studio .live-preview-screen.studio-live .dual-warning {
+  margin: 0;
+  padding: 10px 12px;
+  align-items: center;
+  border: 1px solid #f0e2b8;
+  border-radius: var(--studio-radius-control);
+  background: #fdf8ea;
+  color: #6f5c2d;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Telemetry Strip aligned with Console metric cards */
+.studio .live-preview-screen.studio-live .preview-information {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--studio-space-sm);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.studio .live-preview-screen.studio-live .preview-information>span {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--studio-device-surface);
+  text-align: center;
+}
+
+.studio .live-preview-screen.studio-live .preview-information small {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--studio-caption-ink);
+}
+
+.studio .live-preview-screen.studio-live .preview-information strong {
+  font-size: 14px;
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-device-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom Capture Control Deck */
+.studio .live-preview-screen.studio-live .preview-control-bar {
+  margin: 0;
+  padding-top: 2px;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--studio-space-sm);
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button {
+  height: auto;
+  min-height: 76px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--studio-radius-panel);
+  background: transparent;
+  color: var(--studio-device-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+  transition: transform var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button:active {
+  transform: scale(0.95);
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button:focus-visible {
+  outline: 2px solid var(--studio-ink);
+  outline-offset: 2px;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button>.studio-icon {
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  transition: background var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button:hover>.studio-icon {
+  background: #e1ecee;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button.is-captured {
+  background: transparent;
+  border: 0;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar button.is-captured>.studio-icon,
+.studio .live-preview-screen.studio-live .preview-control-bar button.is-active>.studio-icon {
+  background: var(--studio-accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--studio-accent);
+  color: var(--studio-ink);
+}
+
+/* Primary Record Action aligned with Studio tokens & Console capture icons */
+.studio .live-preview-screen.studio-live .preview-control-bar .record-control {
+  background: transparent;
+  border: 0;
+  color: var(--studio-device-ink);
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar .record-control>.studio-icon {
+  width: 24px;
+  height: 24px;
+  padding: 16px;
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  box-shadow: 0 4px 12px rgba(141, 194, 31, 0.28);
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar .record-control:hover>.studio-icon {
+  background: var(--studio-accent-hover);
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar .record-control.is-recording {
+  color: #b42d29;
+}
+
+.studio .live-preview-screen.studio-live .preview-control-bar .record-control.is-recording>.studio-icon {
+  width: 20px;
+  height: 20px;
+  padding: 18px;
+  background: #f6dfdc;
+  color: #c8322e;
+  box-shadow: 0 0 0 4px rgba(251, 76, 72, 0.14);
+}
+
+/* Toast inherits unified Studio Global Toast from studio.css */
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-toast {
+  bottom: 26px;
+}
+
+/* Bottom nav consistent with Console & Files */
+.studio .live-preview-screen.studio-live>.bottom-nav {
+  position: static;
+  flex: none;
+  background: var(--studio-white);
+}
+
+/* Fullscreen Preview Mode */
+.studio .live-preview-screen.studio-live.is-fullscreen {
+  background: var(--studio-camera);
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .live-preview-head {
+  background: var(--studio-camera);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .live-preview-head strong,
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-back {
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .live-preview-head small {
+  color: rgba(250, 252, 247, 0.65);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-back:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-parameters-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--studio-camera-text);
+  box-shadow: none;
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-parameters-icon .studio-icon {
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .ionic-preview-modes,
+.studio .live-preview-screen.studio-live.is-fullscreen .dual-warning,
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-information,
+.studio .live-preview-screen.studio-live.is-fullscreen>.bottom-nav {
+  display: none;
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .studio-live-scroll {
+  padding-bottom: max(18px, var(--studio-nav-inset));
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .video-viewport {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 460px;
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar button {
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar button>.studio-icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--studio-camera-text);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar button.is-active>.studio-icon {
+  background: rgba(141, 194, 31, 0.24);
+  box-shadow: inset 0 0 0 1.5px var(--studio-accent);
+  color: var(--studio-accent);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar .record-control>.studio-icon {
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar .record-control.is-recording {
+  color: #ff807d;
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar .record-control.is-recording>.studio-icon {
+  background: var(--studio-recording);
+  color: var(--studio-white);
+  box-shadow: 0 0 0 5px rgba(251, 76, 72, 0.25);
+}
+
+@media (max-width: 375px) {
+
+  .studio .live-preview-screen.studio-live .video-viewport,
+  .studio .live-preview-screen.studio-live .video-viewport.is-dual {
+    min-height: 320px;
+  }
+
+  .studio .live-preview-screen.studio-live .preview-parameters-icon span {
+    display: none;
+  }
+
+  .studio .live-preview-screen.studio-live .preview-parameters-icon {
+    width: 36px;
+    padding: 0;
+  }
+}

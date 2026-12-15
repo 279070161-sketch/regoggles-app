@@ -1,0 +1,816 @@
+.studio [data-screen="login"].studio-auth {
+  padding: 0;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.studio [data-screen="login"].studio-auth::-webkit-scrollbar {
+  display: none;
+}
+
+.studio [data-screen="login"].studio-auth.is-active {
+  display: flex;
+  flex-direction: column;
+  background: var(--studio-white);
+}
+
+/* Floating top bar controls (Back & Skip) */
+.studio [data-screen="login"].studio-auth .auth-back {
+  position: absolute;
+  top: var(--studio-device-header-offset);
+  left: 10px;
+  z-index: 6;
+  width: var(--studio-touch-target);
+  height: var(--studio-touch-target);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--studio-device-ink);
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth .auth-back:hover {
+  background: var(--studio-device-surface);
+}
+
+.studio [data-screen="login"].studio-auth .auth-back .studio-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.studio [data-screen="login"].studio-auth .auth-back[hidden],
+.studio [data-screen="login"].studio-auth .top-text-button[hidden] {
+  display: none;
+}
+
+/* Status bar turns light on dark entry hardware hero */
+.studio .phone:has([data-screen="login"].is-active [data-auth-view="entry"]:not([hidden])) .status-bar {
+  color: var(--studio-camera-text);
+}
+
+.studio [data-screen="login"].studio-auth .top-text-button {
+  position: absolute;
+  top: calc(var(--studio-device-header-offset) + 2px);
+  right: var(--studio-gutter);
+  z-index: 6;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(250, 252, 247, 0.16);
+  border-radius: 999px;
+  background: rgba(250, 252, 247, 0.08);
+  backdrop-filter: blur(10px);
+  color: rgba(250, 252, 247, 0.82);
+  font-size: var(--studio-text-meta);
+  font-weight: 500;
+  transition: background var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth .top-text-button:hover {
+  background: rgba(250, 252, 247, 0.18);
+  color: #ffffff;
+}
+
+/* =====================================================
+   VIEW 1: ENTRY (Dark optical hardware hero + OAuth-first sheet)
+   ===================================================== */
+.studio [data-screen="login"].studio-auth .login-layout[data-auth-view="entry"] {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  background: #202428;
+}
+
+.studio [data-screen="login"].studio-auth .login-layout[hidden],
+.studio [data-screen="login"].studio-auth .auth-layout[hidden] {
+  display: none;
+}
+
+.studio-auth-hero {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--studio-device-header-offset) + 28px) 22px 4px;
+  background: radial-gradient(ellipse 88% 62% at 50% 64%, #3c4248 0%, #2c3136 52%, #202428 100%);
+  color: var(--studio-camera-text);
+  overflow: hidden;
+}
+
+.studio-auth-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-auth-hero h2 {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 4px;
+  font-size: 44px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  background: linear-gradient(112deg, #e1ff57 0%, #b4e42a 48%, #7cb917 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.studio-auth-hero .login-intro {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(250, 252, 247, 0.88);
+}
+
+.studio-auth-hero .brand-product {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 224px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.studio-auth-hero .brand-product img {
+  width: 100%;
+  max-width: 330px;
+  height: 204px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
+  transition: opacity 0.45s ease;
+}
+
+.studio-auth-hero .brand-product.is-3d-ready img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio-auth-hero .studio-3d-canvas {
+  position: absolute;
+  inset: -12px -22px -38px;
+  width: calc(100% + 44px);
+  height: calc(100% + 50px);
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.studio-auth-hero .brand-product.is-3d-ready .studio-3d-canvas {
+  opacity: 1;
+}
+
+/* Bottom White Action Sheet (OAuth Primary) */
+.studio-auth-body {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--studio-gutter) max(18px, var(--studio-nav-inset));
+  border-radius: 26px 26px 0 0;
+  background: var(--studio-white);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.studio-auth-body .provider-stack {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.studio-auth-body .provider-button {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #dfe7ea;
+  border-radius: 14px;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-size: 14px;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(34, 42, 47, 0.04);
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, transform var(--studio-motion-fast) ease;
+}
+
+.studio-auth-body .provider-button:hover {
+  background: #f7fafb;
+  border-color: #cfdbe0;
+}
+
+.studio-auth-body .provider-button:active {
+  transform: scale(0.985);
+}
+
+.studio-auth-body .provider-logo {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  position: static;
+  flex: none;
+}
+
+/* Divider */
+.studio-auth-body .divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: #87949c;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.studio-auth-body .divider::before,
+.studio-auth-body .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e8eef0;
+}
+
+.studio-auth-body .divider span {
+  padding: 0;
+  background: transparent;
+}
+
+/* Secondary Compact Inline Email Bar */
+.studio-auth-body #email-form {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+}
+
+.studio-email-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: var(--studio-device-surface);
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio-email-inline:focus-within {
+  background: var(--studio-white);
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+.studio [data-screen="login"].studio-auth .studio-email-inline input[type="email"] {
+  height: 40px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.studio [data-screen="login"].studio-auth .studio-email-inline .primary-button {
+  width: auto;
+  min-width: 72px;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* Legal footer */
+.studio-auth-body .legal {
+  margin: 14px 0 0;
+  padding: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #87949c;
+}
+
+.studio-auth-body .legal a {
+  color: var(--studio-device-muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Unified Studio Input Field */
+.studio [data-screen="login"].studio-auth input[type="email"],
+.studio [data-screen="login"].studio-auth input[type="password"],
+.studio [data-screen="login"].studio-auth input[type="text"] {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid transparent;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 500;
+  outline: none;
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth input[type="email"]::placeholder,
+.studio [data-screen="login"].studio-auth input[type="password"]::placeholder,
+.studio [data-screen="login"].studio-auth input[type="text"]::placeholder {
+  color: #87949c;
+}
+
+.studio [data-screen="login"].studio-auth input[type="email"]:focus,
+.studio [data-screen="login"].studio-auth input[type="password"]:focus,
+.studio [data-screen="login"].studio-auth input[type="text"]:focus {
+  background: var(--studio-white);
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+/* Primary CTA */
+.studio [data-screen="login"].studio-auth .primary-button {
+  width: 100%;
+  height: 48px;
+  margin: 2px 0 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  font-family: var(--studio-font);
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+  box-shadow: none;
+  transition: background var(--studio-motion-fast) ease, transform var(--studio-motion-fast) ease, opacity var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth .primary-button:hover:not(:disabled) {
+  background: var(--studio-accent-hover);
+}
+
+.studio [data-screen="login"].studio-auth .primary-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.studio [data-screen="login"].studio-auth .primary-button:disabled {
+  background: #dfe5e7;
+  color: #8f9ba3;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.studio [data-screen="login"].studio-auth .form-error {
+  margin: 0;
+  min-height: 0;
+  font-size: var(--studio-text-meta);
+  font-weight: 500;
+  color: #c8322e;
+  line-height: 1.4;
+}
+
+.studio [data-screen="login"].studio-auth .form-error:empty {
+  display: none;
+}
+
+/* Ensure inline email bar overrides base input/button sizing */
+.studio [data-screen="login"].studio-auth .studio-email-inline input[type="email"] {
+  height: 40px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.studio [data-screen="login"].studio-auth .studio-email-inline input[type="email"]:focus {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.studio [data-screen="login"].studio-auth .studio-email-inline .primary-button {
+  width: auto;
+  min-width: 72px;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* =====================================================
+   SUB-VIEWS: VERIFY / PASSWORD / SET-PASSWORD
+   ===================================================== */
+.studio [data-screen="login"].studio-auth .auth-layout {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: calc(var(--studio-device-header-offset) + 52px) var(--studio-gutter) max(22px, var(--studio-nav-inset));
+  margin: 0;
+  text-align: left;
+}
+
+.studio [data-screen="login"].studio-auth .auth-heading {
+  margin: 0 0 22px;
+  text-align: left;
+}
+
+.studio [data-screen="login"].studio-auth .auth-heading h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: var(--studio-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--studio-device-ink);
+}
+
+.studio [data-screen="login"].studio-auth .auth-heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--studio-caption-ink);
+}
+
+/* Interactive Email / Account Identity Chip */
+.studio-auth-account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+}
+
+.studio-auth-account-chip .studio-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--studio-device-muted);
+  flex: none;
+}
+
+.studio-auth-account-chip strong,
+.studio-auth-account-chip span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-auth-account-chip .text-button {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 24px;
+  flex: none;
+}
+
+/* 6-Digit Segmented OTP Input */
+.studio-otp-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.studio-otp-wrap #verification-code {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 2;
+  cursor: text;
+  font-size: 18px;
+}
+
+.studio-otp-cells {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.studio-otp-cell {
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid transparent;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: 22px;
+  font-weight: var(--studio-weight-bold);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  transition: border-color var(--studio-motion-fast) ease, background var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio-otp-cell.is-filled {
+  background: var(--studio-white);
+  border-color: #d2dce0;
+}
+
+.studio-otp-cell.is-current {
+  background: var(--studio-white);
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+.studio-otp-cell.is-current::after {
+  content: "";
+  width: 2px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--studio-accent);
+  animation: studio-otp-caret 1s step-end infinite;
+}
+
+.studio-otp-wrap.has-error .studio-otp-cell {
+  border-color: var(--studio-recording);
+  background: #fff8f8;
+}
+
+@keyframes studio-otp-caret {
+  50% { opacity: 0; }
+}
+
+/* Inline resend & secondary switch */
+.studio [data-screen="login"].studio-auth .auth-inline-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.studio [data-screen="login"].studio-auth .auth-inline-actions .text-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--studio-device-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio [data-screen="login"].studio-auth .auth-inline-actions .text-button:not(:disabled):hover {
+  color: var(--studio-device-ink);
+  background: var(--studio-device-surface);
+}
+
+.studio [data-screen="login"].studio-auth .auth-inline-actions .text-button:disabled {
+  color: #8f9ba3;
+  cursor: default;
+}
+
+.studio [data-screen="login"].studio-auth .auth-switch {
+  margin-top: 12px;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #e1e8eb;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth .auth-switch:hover {
+  background: var(--studio-device-surface);
+}
+
+.studio [data-screen="login"].studio-auth .auth-switch[hidden] {
+  display: none;
+}
+
+/* Password Views */
+.studio [data-screen="login"].studio-auth #password-form,
+.studio [data-screen="login"].studio-auth #set-password-form,
+.studio [data-screen="login"].studio-auth #verify-form {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.studio-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.studio [data-screen="login"].studio-auth .field-label {
+  margin: 4px 0 0;
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+  color: var(--studio-device-ink);
+}
+
+.studio-field-row .field-label {
+  margin: 0;
+}
+
+.studio [data-screen="login"].studio-auth .forgot-link {
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-device-muted);
+  font-size: var(--studio-text-meta);
+  font-weight: 600;
+}
+
+.studio [data-screen="login"].studio-auth .forgot-link:hover {
+  color: var(--studio-device-ink);
+}
+
+.studio [data-screen="login"].studio-auth .password-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.studio [data-screen="login"].studio-auth .password-control input {
+  padding-right: 46px;
+}
+
+.studio [data-screen="login"].studio-auth .password-control button {
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--studio-caption-ink);
+}
+
+.studio [data-screen="login"].studio-auth .password-control button:hover {
+  color: var(--studio-device-ink);
+  background: rgba(34, 42, 47, 0.05);
+}
+
+.studio [data-screen="login"].studio-auth .password-control button .studio-icon {
+  width: 19px;
+  height: 19px;
+}
+
+/* Agreement Checkbox (unified Studio rounded-square checkbox) */
+.studio [data-screen="login"].studio-auth .agreement-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 4px;
+  font-size: var(--studio-text-meta);
+  line-height: 1.45;
+  color: var(--studio-caption-ink);
+  cursor: pointer;
+}
+
+.studio [data-screen="login"].studio-auth .agreement-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio [data-screen="login"].studio-auth .agreement-check .studio-checkbox {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #c3ced4;
+  background: var(--studio-white);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio [data-screen="login"].studio-auth .agreement-check .studio-checkbox .studio-icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 10px;
+}
+
+.studio [data-screen="login"].studio-auth .agreement-check input:checked + .studio-checkbox {
+  border-color: transparent;
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+}
+
+/* Live Password Strength Checklist */
+.studio-pw-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+
+.studio-pw-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-caption-ink);
+  font-size: 11px;
+  font-weight: 500;
+  transition: background var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
+}
+
+.studio-pw-rule i {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d6e0e4;
+  color: var(--studio-white);
+  font-style: normal;
+}
+
+.studio-pw-rule i .studio-icon {
+  width: 9px;
+  height: 9px;
+}
+
+.studio-pw-rule.is-met {
+  background: var(--studio-accent-soft);
+  color: var(--studio-device-ink);
+  font-weight: 600;
+}
+
+.studio-pw-rule.is-met i {
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+}
+
+/* Discreet demo hint pill at bottom */
+.studio [data-screen="login"].studio-auth .demo-code {
+  margin: auto auto 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--studio-device-surface);
+  color: var(--studio-caption-ink);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 375px) {
+  .studio-auth-hero .brand-product {
+    height: 102px;
+  }
+  .studio-auth-hero .brand-product img {
+    width: 196px;
+    height: 98px;
+  }
+  .studio-otp-cell {
+    height: 48px;
+    font-size: 20px;
+  }
+}
+

@@ -1,0 +1,38 @@
+html:has(.board-embed),
+body.board-embed {
+  overflow: hidden;
+  background: #fff;
+}
+
+.board-embed .preview-shell,
+.board-embed .preview-shell:has(.web-column:not([hidden])) {
+  display: block;
+  padding: 0;
+}
+
+.board-embed .prototype-tabs,
+.board-embed .review-panel,
+.board-embed .device-meta {
+  display: none;
+}
+
+.board-embed * {
+  animation-play-state: paused !important;
+  transition: none !important;
+  caret-color: transparent;
+}
+
+.board-embed .device-column,
+.board-embed .phone,
+.board-embed .web-column {
+  width: 100%;
+  margin: 0;
+}
+
+.board-embed .phone,
+.board-embed .web-browser-shell {
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
