@@ -173,12 +173,14 @@
 }
 
 .studio #file-preview-sheet.studio-file-preview .file-preview-visual:has([data-preview-kind="video"]:not([hidden])) {
-  height: 214px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   background: var(--studio-camera);
 }
 
 .studio #file-preview-sheet.studio-file-preview .file-preview-visual:has([data-preview-kind="image"]:not([hidden])) {
-  height: 248px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   background: var(--studio-camera);
 }
 

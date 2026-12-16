@@ -130,11 +130,13 @@
   font-weight: 600;
 }
 
-/* Camera Viewport: expands cleanly to fill available vertical space */
+/* Camera Viewport: exact 16:9 in single mode, stacked 2×(16:9) in dual mode */
 .studio .live-preview-screen.studio-live .video-viewport {
-  flex: 1 1 auto;
-  min-height: 380px;
+  flex: none;
+  width: 100%;
+  min-height: 0;
   height: auto;
+  aspect-ratio: 16 / 9;
   margin: 0;
   border: 0;
   border-radius: var(--studio-radius-panel);
@@ -143,8 +145,17 @@
 }
 
 .studio .live-preview-screen.studio-live .video-viewport.is-dual {
-  min-height: 360px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  min-height: 0;
   height: auto;
+  aspect-ratio: 8 / 9;
+}
+
+.studio .live-preview-screen.studio-live.is-wifi-offline .video-viewport {
+  aspect-ratio: auto;
+  min-height: 280px;
 }
 
 .studio .live-preview-screen.studio-live .video-feed {
@@ -152,7 +163,8 @@
 }
 
 .studio .live-preview-screen.studio-live .video-feed+.video-feed {
-  border-left: 1px solid rgba(250, 252, 247, 0.16);
+  border-left: 0;
+  border-top: 1px solid rgba(250, 252, 247, 0.16);
 }
 
 .studio .live-preview-screen.studio-live .video-feed img {
@@ -220,32 +232,9 @@
   display: none;
 }
 
-.studio .live-preview-screen.studio-live .focus-reticle {
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgba(250, 252, 247, 0.34);
-  border-radius: 8px;
-}
-
-.studio .live-preview-screen.studio-live .focus-reticle::before,
-.studio .live-preview-screen.studio-live .focus-reticle::after {
-  background: rgba(250, 252, 247, 0.55);
-}
-
+.studio .live-preview-screen.studio-live .focus-reticle,
 .studio .live-preview-screen.studio-live .stream-status {
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  height: 34px;
-  padding: 0 12px;
-  gap: 8px;
-  border-radius: 12px;
-  background: rgba(21, 24, 21, 0.72);
-  backdrop-filter: blur(12px);
-  color: var(--studio-camera-text);
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  display: none;
 }
 
 .studio .live-preview-screen.studio-live .stream-status i {
@@ -624,7 +613,12 @@
 .studio .live-preview-screen.studio-live.is-fullscreen .video-viewport {
   flex: 1 1 auto;
   height: auto;
-  min-height: 460px;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.studio .live-preview-screen.studio-live.is-fullscreen .video-feed img {
+  object-fit: contain;
 }
 
 .studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar button {
@@ -658,11 +652,6 @@
 }
 
 @media (max-width: 375px) {
-
-  .studio .live-preview-screen.studio-live .video-viewport,
-  .studio .live-preview-screen.studio-live .video-viewport.is-dual {
-    min-height: 320px;
-  }
 
   .studio .live-preview-screen.studio-live .preview-parameters-icon span {
     display: none;
