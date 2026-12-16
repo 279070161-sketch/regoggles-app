@@ -320,10 +320,10 @@ html.studio-booting .preview-shell {
 }
 
 .studio .device-hud {
-  width: min(100%, 440px);
+  width: min(84%, 328px);
   height: auto;
   aspect-ratio: 829 / 503;
-  margin: 0 auto;
+  margin: -4px auto 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -468,7 +468,7 @@ html.studio-booting .preview-shell {
 }
 
 .studio-modules {
-  margin: var(--studio-space-xl) var(--studio-gutter) 0;
+  margin: 14px var(--studio-gutter) 0;
 }
 
 .studio-modules h4 {
@@ -508,6 +508,22 @@ html.studio-booting .preview-shell {
   font-weight: 600;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+.studio-module.is-ext {
+  cursor: pointer;
+  transition: background var(--studio-motion-fast) ease;
+}
+
+.studio-module.is-ext:hover {
+  background: var(--studio-white);
+}
+
+.studio-module.is-ext .studio-icon {
+  width: 11px;
+  height: 11px;
+  color: var(--console-muted);
+  margin-left: -1px;
 }
 
 .studio .studio-console-content .capture-section {
@@ -646,6 +662,13 @@ html.studio-booting .preview-shell {
   color: var(--studio-device-ink);
 }
 
+.studio .studio-camera-sheet-hint {
+  margin: -6px 0 0;
+  font-size: var(--studio-text-meta);
+  line-height: 1.45;
+  color: var(--studio-caption-ink);
+}
+
 .studio .studio-camera-options {
   display: grid;
   gap: 10px;
@@ -731,11 +754,18 @@ html.studio-booting .preview-shell {
   gap: 0;
 }
 
-.studio .connected-console .capture-grid button {
+.studio .connected-console .studio-capture-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.studio .connected-console .capture-grid button:not(.studio-capture-cam-btn) {
   display: grid;
   justify-items: center;
   place-content: start center;
-  gap: 8px;
+  gap: 6px;
   height: auto;
   padding: 0 2px;
   border: 0;
@@ -745,7 +775,60 @@ html.studio-booting .preview-shell {
   font-weight: 600;
 }
 
-.studio .capture-grid button .studio-icon {
+.studio .connected-console .studio-capture-cam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--studio-caption-ink);
+  font-size: var(--studio-text-meta);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--studio-motion-fast) ease;
+}
+
+.studio .connected-console .studio-capture-cam-btn:hover,
+.studio .connected-console .studio-capture-cam-btn:active {
+  color: var(--console-ink);
+}
+
+.studio .connected-console .studio-capture-cam-btn span {
+  font-size: var(--studio-text-meta);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.studio .connected-console .studio-capture-cam-btn .studio-icon {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  fill: currentColor !important;
+  stroke: none !important;
+  color: currentColor;
+  flex: none;
+}
+
+.studio .connected-console .studio-capture-source {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  font-size: var(--studio-text-meta);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--studio-caption-ink);
+  white-space: nowrap;
+}
+
+.studio .capture-grid button:not(.studio-capture-cam-btn) .studio-icon {
   box-sizing: content-box;
   width: 29px;
   height: 29px;
@@ -756,8 +839,8 @@ html.studio-booting .preview-shell {
   stroke: none;
 }
 
-.studio .connected-console .capture-grid button:hover .studio-icon,
-.studio .connected-console .capture-grid button.is-triggered .studio-icon {
+.studio .connected-console .capture-grid button:not(.studio-capture-cam-btn):hover .studio-icon,
+.studio .connected-console .capture-grid button:not(.studio-capture-cam-btn).is-triggered .studio-icon {
   background: #e4edf0;
 }
 

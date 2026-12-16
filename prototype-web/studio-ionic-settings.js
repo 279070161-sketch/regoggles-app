@@ -171,6 +171,83 @@ export async function installIonicSettings(icon) {
       if (camTabs) listCard.before(camTabs);
     }
 
+    // Upgrade ToF Ranging panel: render 54x42 depth heatmap, unified 20x20 checkboxes, and live interactions
+    const tofPanel = settingsScreen.querySelector('[data-settings-panel="tof"]');
+    if (tofPanel && !tofPanel.dataset.tofReady) {
+      tofPanel.dataset.tofReady = '1';
+      const canvas = tofPanel.querySelector('[data-tof-canvas]');
+      const drawTofDepth = () => {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const cols = 54;
+        const rows = 42;
+        const cw = canvas.width / cols;
+        const ch = canvas.height / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const nx = c / cols;
+            const ny = r / rows;
+            let h = 296 - ny * 26 - nx * 16;
+            let s = 44 + ny * 10;
+            let l = 39 + (1 - ny) * 9 - Math.abs(nx - 0.52) * 8;
+            // Near-field object on bottom-left (matching ToF 388 mm close obstacle)
+            if (nx < 0.14 + (ny > 0.72 ? 0.05 : 0) && ny > 0.48) {
+              h = 355; s = 74; l = 52;
+              if (nx < 0.035 && ny > 0.93) { h = 0; s = 0; l = 99; }
+            } else if (nx > 0.44 && nx < 0.56 && ny > 0.45) {
+              h = 315; s = 42; l = 47;
+            }
+            ctx.fillStyle = `hsl(${h.toFixed(1)}, ${s.toFixed(1)}%, ${l.toFixed(1)}%)`;
+            ctx.fillRect(c * cw, r * ch, Math.ceil(cw), Math.ceil(ch));
+          }
+        }
+      };
+      drawTofDepth();
+
+      for (const row of tofPanel.querySelectorAll('.studio-tof-check-row')) {
+        const input = row.querySelector('input[type="checkbox"]');
+        if (!input || row.querySelector('.studio-check-circle')) continue;
+        const box = element('span', { class: 'studio-check-circle', 'aria-hidden': 'true' });
+        box.append(icon('check'));
+        input.after(box);
+      }
+
+      const mirrorInput = tofPanel.querySelector('[data-tof-mirror]');
+      const flipInput = tofPanel.querySelector('[data-tof-flip]');
+      const rateSelect = tofPanel.querySelector('[data-tof-rate]');
+      const toggleBtn = tofPanel.querySelector('[data-tof-toggle]');
+      const statusEl = tofPanel.querySelector('[data-tof-status]');
+      const periodEl = tofPanel.querySelector('[data-tof-period]');
+      const fpsEl = tofPanel.querySelector('[data-tof-fps]');
+      const stageEl = tofPanel.querySelector('.studio-tof-stage');
+      let running = true;
+
+      const syncTransform = () => {
+        if (!canvas) return;
+        const sx = mirrorInput?.checked ? -1 : 1;
+        const sy = flipInput?.checked ? -1 : 1;
+        canvas.style.transform = `scale(${sx}, ${sy})`;
+      };
+      mirrorInput?.addEventListener('change', syncTransform);
+      flipInput?.addEventListener('change', syncTransform);
+
+      const syncRate = () => {
+        const hz = Number(rateSelect?.value || 30);
+        if (periodEl) periodEl.textContent = `${(1000 / hz).toFixed(1)} ms`;
+        if (fpsEl) fpsEl.textContent = running ? `${hz.toFixed(1)} Hz · 484` : '0.0 Hz · 0';
+      };
+      rateSelect?.addEventListener('change', syncRate);
+
+      toggleBtn?.addEventListener('click', () => {
+        running = !running;
+        toggleBtn.textContent = running ? '停止测距' : '开始测距';
+        toggleBtn.classList.toggle('is-paused', !running);
+        if (statusEl) statusEl.textContent = running ? '测距中' : '已停止';
+        if (stageEl) stageEl.classList.toggle('is-paused', !running);
+        syncRate();
+      });
+    }
+
     settingsScreen.classList.add('studio-ionic', 'studio-settings');
   }
 

@@ -94,8 +94,38 @@
   const moduleStatus = create('div', 'studio-module-status', '');
   hud.querySelectorAll('.hud-node').forEach(node => {
     const [name] = node.textContent.split('·').map(text => text.trim());
-    node.className = 'studio-module';
+    const isExt = node.classList.contains('node-ext');
+    const isCam1 = /^Camera\s*1$/i.test(name);
+    const isCam2 = /^Camera\s*2$/i.test(name);
+    const isClickable = isExt || isCam1 || isCam2;
+    node.className = isClickable ? 'studio-module is-ext' : 'studio-module';
     node.replaceChildren(node.querySelector('i'), create('b', '', name));
+    if (isClickable) {
+      node.setAttribute('role', 'button');
+      node.setAttribute('tabindex', '0');
+      node.title = isExt ? '打开拓展模组设置' : `打开 ${name} 实时预览`;
+      node.append(icon('caret-right'));
+      const openTarget = () => {
+        if (isExt) {
+          showDeviceSettingsPanel('tof');
+          showScreen('device-settings');
+        } else {
+          const mode = isCam2 ? 'camera2' : 'camera1';
+          previewButton.click();
+          if (typeof setLivePreviewMode === 'function') setLivePreviewMode(mode);
+          const seg = document.querySelector('.ionic-preview-modes');
+          if (seg) seg.value = mode;
+          document.querySelectorAll('[data-preview-mode]').forEach(b => b.classList.toggle('is-active', b.dataset.previewMode === mode));
+        }
+      };
+      node.addEventListener('click', openTarget);
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openTarget();
+        }
+      });
+    }
     moduleStatus.append(node);
   });
   const modules = create('div', 'studio-modules', '');
@@ -166,105 +196,109 @@
   });
 
   const captureIcons = ['camera', 'video-camera', 'microphone'];
-  captureSection.querySelectorAll('.capture-grid button').forEach((button, index) => {
-    replaceGraphic(button, captureIcons[index]);
-  });
-
   const captureHeaderMeta = captureSection.querySelector(':scope > header > small');
-  if (captureHeaderMeta) {
-    const previewSpec = previewInfo.querySelector('small');
-    let activeCam = 'Camera 1';
-    captureSection.dataset.activeCamera = activeCam;
+  if (captureHeaderMeta) captureHeaderMeta.remove();
 
-    const trigger = create('button', 'studio-camera-trigger', '');
-    trigger.type = 'button';
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-expanded', 'false');
-    const triggerLabel = create('span', '', activeCam);
-    trigger.append(triggerLabel, icon('caret-down'));
-    captureHeaderMeta.replaceWith(trigger);
+  const phone = document.querySelector('#phone');
+  const scrimEl = document.querySelector('#scrim');
+  const previewSpec = previewInfo.querySelector('small');
+  const cameraState = { photo: 'Camera 1', video: 'Camera 1' };
 
-    const phone = document.querySelector('#phone');
-    const scrimEl = document.querySelector('#scrim');
-    const cameraSheet = create('section', 'mini-sheet studio-camera-sheet', '');
-    cameraSheet.id = 'camera-picker-sheet';
-    cameraSheet.setAttribute('role', 'dialog');
-    cameraSheet.setAttribute('aria-modal', 'true');
-    cameraSheet.setAttribute('aria-labelledby', 'camera-picker-title');
+  const cameraSheet = create('section', 'mini-sheet studio-camera-sheet', '');
+  cameraSheet.id = 'camera-picker-sheet';
+  cameraSheet.setAttribute('role', 'dialog');
+  cameraSheet.setAttribute('aria-modal', 'true');
+  cameraSheet.setAttribute('aria-labelledby', 'camera-picker-title');
+  cameraSheet.hidden = true;
+
+  const handle = create('div', 'sheet-handle', '');
+  const sheetHead = create('header', 'studio-camera-sheet-head', '');
+  const sheetTitle = create('h3', '', '选择采集镜头');
+  sheetTitle.id = 'camera-picker-title';
+  const closeBtn = create('button', 'studio-camera-sheet-close', '×');
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '关闭');
+  sheetHead.append(sheetTitle, closeBtn);
+
+  const optionList = create('div', 'studio-camera-options', '');
+  optionList.setAttribute('role', 'radiogroup');
+  optionList.setAttribute('aria-labelledby', 'camera-picker-title');
+  cameraSheet.append(handle, sheetHead, optionList);
+  phone.append(cameraSheet);
+
+  let activePicker = null;
+  const closeCameraSheet = () => {
     cameraSheet.hidden = true;
+    if (activePicker?.trigger) activePicker.trigger.setAttribute('aria-expanded', 'false');
+    activePicker = null;
+    if (scrimEl && ![...phone.querySelectorAll('.bottom-sheet, .mini-sheet')].some(s => !s.hidden)) {
+      scrimEl.hidden = true;
+    }
+  };
+  closeBtn.addEventListener('click', closeCameraSheet);
+  if (scrimEl) scrimEl.addEventListener('click', closeCameraSheet);
 
-    const handle = create('div', 'sheet-handle', '');
-    const sheetHead = create('header', 'studio-camera-sheet-head', '');
-    const sheetTitle = create('h3', '', '选择采集镜头');
-    sheetTitle.id = 'camera-picker-title';
-    const closeBtn = create('button', 'studio-camera-sheet-close', '×');
-    closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', '关闭');
-    sheetHead.append(sheetTitle, closeBtn);
+  const cameras = [
+    { id: 'Camera 1', desc: '主镜头 · 1920×1080' },
+    { id: 'Camera 2', desc: '副镜头 · 1280×720' },
+    { id: '双目', desc: 'Camera 1 + Camera 2 同步采集' },
+  ];
 
-    const optionList = create('div', 'studio-camera-options', '');
-    optionList.setAttribute('role', 'radiogroup');
-    optionList.setAttribute('aria-labelledby', 'camera-picker-title');
-
-    const closeCameraSheet = () => {
-      cameraSheet.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      if (scrimEl && ![...phone.querySelectorAll('.bottom-sheet, .mini-sheet')].some(s => !s.hidden)) {
-        scrimEl.hidden = true;
-      }
-    };
-
-    const cameras = [
-      { id: 'Camera 1', desc: '主镜头 · 720p@30fps' },
-      { id: 'Camera 2', desc: '副镜头 · 720p@30fps' },
-    ];
+  const openCameraPicker = (kind, titleText, triggerBtn) => {
+    activePicker = { kind, trigger: triggerBtn };
+    sheetTitle.textContent = titleText;
+    optionList.innerHTML = '';
+    const current = cameraState[kind];
     cameras.forEach(({ id, desc }) => {
-      const opt = create('button', id === activeCam ? 'studio-camera-option is-selected' : 'studio-camera-option', '');
+      const isSelected = id === current;
+      const opt = create('button', isSelected ? 'studio-camera-option is-selected' : 'studio-camera-option', '');
       opt.type = 'button';
       opt.setAttribute('role', 'radio');
-      opt.setAttribute('aria-checked', String(id === activeCam));
-      opt.dataset.captureCamera = id;
+      opt.setAttribute('aria-checked', String(isSelected));
       const copy = create('span', 'studio-camera-option-copy', '');
       copy.append(create('strong', '', id), create('small', '', desc));
       const radio = create('i', 'studio-camera-radio', '');
       opt.append(copy, radio);
       opt.addEventListener('click', () => {
-        const changed = activeCam !== id;
-        activeCam = id;
-        captureSection.dataset.activeCamera = id;
-        triggerLabel.textContent = id;
-        optionList.querySelectorAll('.studio-camera-option').forEach(b => {
-          const on = b.dataset.captureCamera === id;
-          b.classList.toggle('is-selected', on);
-          b.setAttribute('aria-checked', String(on));
-        });
-        if (previewSpec) previewSpec.textContent = `${id} · 720p@30fps`;
+        cameraState[kind] = id;
+        if (kind === 'video' && previewSpec) previewSpec.textContent = id === '双目' ? '双目 · 30fps' : `${id} · 30fps`;
         closeCameraSheet();
-        if (changed) {
-          const toast = document.querySelector('#device-toast');
-          if (toast) {
-            toast.textContent = `已切换至 ${id}`;
-            clearTimeout(trigger._toastTimer);
-            trigger._toastTimer = setTimeout(() => { toast.textContent = ''; }, 1600);
-          }
+        const toast = document.querySelector('#device-toast');
+        if (toast) {
+          toast.textContent = kind === 'photo' ? `拍照已切换至 ${id}` : `录像已切换至 ${id}`;
+          clearTimeout(cameraSheet._toastTimer);
+          cameraSheet._toastTimer = setTimeout(() => { toast.textContent = ''; }, 1800);
         }
       });
       optionList.append(opt);
     });
+    cameraSheet.hidden = false;
+    if (scrimEl) scrimEl.hidden = false;
+    triggerBtn.setAttribute('aria-expanded', 'true');
+  };
 
-    cameraSheet.append(handle, sheetHead, optionList);
-    phone.append(cameraSheet);
-
-    trigger.addEventListener('click', () => {
-      cameraSheet.hidden = false;
-      if (scrimEl) scrimEl.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-    });
-    closeBtn.addEventListener('click', closeCameraSheet);
-    if (scrimEl) scrimEl.addEventListener('click', closeCameraSheet);
-    if (options.get('sheet') === 'camera-picker') {
-      trigger.click();
+  let firstCamTrigger = null;
+  const captureButtons = [...captureSection.querySelectorAll('.capture-grid button')];
+  captureButtons.forEach((button, index) => {
+    replaceGraphic(button, captureIcons[index]);
+    if (index === 0 || index === 1) {
+      const kind = index === 0 ? 'photo' : 'video';
+      const pickerTitle = index === 0 ? '选择拍照镜头' : '选择录像镜头';
+      button.removeAttribute('data-capture');
+      button.removeAttribute('data-toggle-capture');
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCameraPicker(kind, pickerTitle, button);
+      });
+      if (!firstCamTrigger) firstCamTrigger = button;
     }
+  });
+
+  if (options.get('sheet') === 'camera-picker' && firstCamTrigger) {
+    firstCamTrigger.click();
   }
 
   const liveScreen = document.querySelector('.live-preview-screen');
@@ -424,7 +458,7 @@
   else if (screen === 'device-settings') {
     showScreen('device-settings');
     const panel = options.get('panel');
-    showDeviceSettingsPanel(panel && ['info', 'wifi', 'capture', 'camera'].includes(panel) ? panel : '');
+    showDeviceSettingsPanel(panel && ['info', 'wifi', 'capture', 'camera', 'tof'].includes(panel) ? panel : '');
   }
   else if (screen === 'ota') showScreen('ota');
 

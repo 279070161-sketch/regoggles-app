@@ -337,6 +337,7 @@
                 <button data-settings-panel-target="wifi"><b>Wi‑Fi 设置</b><i aria-hidden="true">›</i></button>
                 <button data-settings-panel-target="capture"><b>采集种类</b><i aria-hidden="true">›</i></button>
                 <button data-action="show-capture-parameters"><b>拍摄参数</b><i aria-hidden="true">›</i></button>
+                <button data-settings-panel-target="tof"><b>拓展模组 · ToF 测距</b><i aria-hidden="true">›</i></button>
                 <button data-action="show-ota"><b>固件更新</b><i aria-hidden="true">›</i></button>
               </section>
               <section class="danger-settings settings-primary-actions" aria-label="设备管理">
@@ -389,6 +390,42 @@
                   </select></label><button class="primary-button" type="submit">保存设置</button>
                 <p data-app-camera-feedback role="status"></p>
               </form>
+            </div>
+            <div data-settings-panel="tof" hidden>
+              <p class="studio-tof-note">和外接相机共用一条 MIPI 通路。外接相机在预览或录像时要先停掉；内置相机可以同时开。</p>
+              <div class="studio-tof-stage"><canvas class="studio-tof-canvas" data-tof-canvas width="270" height="210" aria-label="ToF 深度热力图"></canvas></div>
+              <div class="studio-tof-metrics">
+                <div><small>最近</small><strong data-tof-min>388 mm</strong></div>
+                <div><small>平均</small><strong data-tof-avg>1.76 m</strong></div>
+                <div><small>有效区</small><strong data-tof-valid>100%</strong></div>
+                <div><small>帧率</small><strong data-tof-fps>30.0 Hz · 484</strong></div>
+              </div>
+              <section class="studio-tof-channel">
+                <h4>通路</h4>
+                <div><span>通路</span><strong data-tof-status>测距中</strong></div>
+                <div><span>帧周期</span><strong data-tof-period>33.3 ms</strong></div>
+                <div><span>概要</span><strong>5 Hz</strong></div>
+                <div><span>测距区</span><strong>54 × 42</strong></div>
+              </section>
+              <section class="studio-tof-controls">
+                <label class="studio-tof-rate-row">
+                  <span>帧率</span>
+                  <select data-tof-rate>
+                    <option value="15">15 Hz</option>
+                    <option value="30" selected>30 Hz</option>
+                    <option value="60">60 Hz</option>
+                  </select>
+                </label>
+                <label class="studio-tof-check-row">
+                  <input type="checkbox" data-tof-mirror>
+                  <span>镜像（左右）</span>
+                </label>
+                <label class="studio-tof-check-row">
+                  <input type="checkbox" data-tof-flip>
+                  <span>翻转（上下）</span>
+                </label>
+              </section>
+              <button type="button" class="primary-button studio-tof-toggle" data-tof-toggle>停止测距</button>
             </div>
             <div data-settings-panel="capture" hidden>
               <h3 class="settings-group-title">采集种类</h3>

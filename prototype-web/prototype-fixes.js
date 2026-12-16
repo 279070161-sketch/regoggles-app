@@ -18,7 +18,7 @@
     }
     const deviceMenuItems = [
       ['info', '设备信息'], ['wifi', 'Wi-Fi 设置'], ['capture', '采集种类'],
-      ['camera', '拍摄参数'], ['firmware', '固件更新'], ['reset', '恢复出厂设置'], ['unpair', '移除设备']
+      ['camera', '拍摄参数'], ['tof', 'ToF 测距'], ['firmware', '固件更新'], ['reset', '恢复出厂设置'], ['unpair', '移除设备']
     ];
     const deviceSettings = new Map();
     const settingsFor = (device) => {
@@ -285,6 +285,86 @@
         if (target === 'capture' || target === 'camera') {
           page.append(back);
           renderEditableSettings(page, target, device);
+          page.hidden = false;
+          return;
+        }
+        if (target === 'tof') {
+          page.append(back);
+          const tofRoot = document.createElement('section');
+          tofRoot.className = 'studio-web-tof-view';
+          tofRoot.innerHTML = `
+            <p class="studio-web-tof-note">和外接相机共用一条 MIPI 通路。外接相机在预览或录像时要先停掉；内置相机可以同时开。</p>
+            <div class="studio-web-tof-layout">
+              <div class="studio-web-tof-main">
+                <div class="studio-web-tof-stage"><canvas class="studio-web-tof-canvas" data-web-tof-canvas width="540" height="420" aria-label="ToF 深度热力图"></canvas></div>
+                <div class="studio-web-tof-metrics">
+                  <div><small>最近</small><strong>388 mm</strong></div>
+                  <div><small>平均</small><strong>1.76 m</strong></div>
+                  <div><small>有效区</small><strong>100%</strong></div>
+                  <div><small>帧率</small><strong data-web-tof-fps>30.0 Hz · 484</strong></div>
+                </div>
+                <div class="studio-web-tof-bar">
+                  <label class="studio-web-tof-rate"><span>帧率</span><select data-web-tof-rate><option value="15">15 Hz</option><option value="30" selected>30 Hz</option><option value="60">60 Hz</option></select></label>
+                  <label class="studio-web-tof-check"><input type="checkbox" data-web-tof-mirror><span class="studio-web-checkbox" aria-hidden="true"><svg class="studio-icon" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span>镜像（左右）</span></label>
+                  <label class="studio-web-tof-check"><input type="checkbox" data-web-tof-flip><span class="studio-web-checkbox" aria-hidden="true"><svg class="studio-icon" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span><span>翻转（上下）</span></label>
+                  <button type="button" class="web-primary studio-web-tof-toggle" data-web-tof-toggle>停止测距</button>
+                </div>
+              </div>
+              <aside class="studio-web-tof-channel">
+                <h4>通路</h4>
+                <div><span>通路</span><strong data-web-tof-status>测距中</strong></div>
+                <div><span>帧周期</span><strong data-web-tof-period>33.3 ms</strong></div>
+                <div><span>概要</span><strong>5 Hz</strong></div>
+                <div><span>测距区</span><strong>54 × 42</strong></div>
+              </aside>
+            </div>`;
+          const canvas = tofRoot.querySelector('[data-web-tof-canvas]');
+          if (canvas) {
+            const ctx = canvas.getContext('2d');
+            const cols = 54, rows = 42, cw = canvas.width / cols, ch = canvas.height / rows;
+            for (let r = 0; r < rows; r++) {
+              for (let c = 0; c < cols; c++) {
+                const nx = c / cols, ny = r / rows;
+                let h = 296 - ny * 26 - nx * 16, s = 44 + ny * 10, l = 39 + (1 - ny) * 9 - Math.abs(nx - 0.52) * 8;
+                if (nx < 0.14 + (ny > 0.72 ? 0.05 : 0) && ny > 0.48) {
+                  h = 355; s = 74; l = 52;
+                  if (nx < 0.035 && ny > 0.93) { h = 0; s = 0; l = 99; }
+                } else if (nx > 0.44 && nx < 0.56 && ny > 0.45) {
+                  h = 315; s = 42; l = 47;
+                }
+                ctx.fillStyle = `hsl(${h.toFixed(1)}, ${s.toFixed(1)}%, ${l.toFixed(1)}%)`;
+                ctx.fillRect(c * cw, r * ch, Math.ceil(cw), Math.ceil(ch));
+              }
+            }
+          }
+          const stage = tofRoot.querySelector('.studio-web-tof-stage');
+          const mirrorIn = tofRoot.querySelector('[data-web-tof-mirror]');
+          const flipIn = tofRoot.querySelector('[data-web-tof-flip]');
+          const rateSel = tofRoot.querySelector('[data-web-tof-rate]');
+          const toggleBtn = tofRoot.querySelector('[data-web-tof-toggle]');
+          const statusEl = tofRoot.querySelector('[data-web-tof-status]');
+          const periodEl = tofRoot.querySelector('[data-web-tof-period]');
+          const fpsEl = tofRoot.querySelector('[data-web-tof-fps]');
+          let running = true;
+          const syncXform = () => {
+            if (canvas) canvas.style.transform = `scale(${mirrorIn.checked ? -1 : 1}, ${flipIn.checked ? -1 : 1})`;
+          };
+          const syncRate = () => {
+            const hz = Number(rateSel.value || 30);
+            periodEl.textContent = `${(1000 / hz).toFixed(1)} ms`;
+            fpsEl.textContent = running ? `${hz.toFixed(1)} Hz · 484` : '0.0 Hz · 0';
+          };
+          mirrorIn.addEventListener('change', syncXform);
+          flipIn.addEventListener('change', syncXform);
+          rateSel.addEventListener('change', syncRate);
+          toggleBtn.addEventListener('click', () => {
+            running = !running;
+            toggleBtn.textContent = running ? '停止测距' : '开始测距';
+            statusEl.textContent = running ? '测距中' : '已停止';
+            stage.classList.toggle('is-paused', !running);
+            syncRate();
+          });
+          page.append(tofRoot);
           page.hidden = false;
           return;
         }

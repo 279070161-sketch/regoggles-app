@@ -68,7 +68,7 @@ const consoleDeviceHeaderHost = consoleDeviceHeader.parentElement;
 const filesDeviceSwitchSlot = document.querySelector('#files-device-switch-slot');
 
 function showDeviceSettingsPanel(name) {
-  const panelTitles = {info: '设备信息', wifi: 'Wi‑Fi 设置', capture: '采集种类', camera: '拍摄参数'};
+  const panelTitles = {info: '设备信息', wifi: 'Wi‑Fi 设置', capture: '采集种类', camera: '拍摄参数', tof: 'ToF 测距'};
   document.querySelector('.device-settings-screen').classList.toggle('is-subpage', Boolean(name));
   document.querySelector('.device-settings-screen .settings-page-head strong').textContent = panelTitles[name] || '设备设置';
   document.querySelector('[data-settings-menu]').hidden = Boolean(name);

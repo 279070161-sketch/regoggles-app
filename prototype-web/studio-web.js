@@ -139,13 +139,23 @@ export async function installStudioWeb(options) {
     metrics.replaceChildren(storageCard, tempCard, linkCard);
   }
 
-  // Page 2: PC Live Preview — add 4-mode orientation switcher alongside camera tabs
+  // Page 2: PC Live Preview — add 4-mode orientation switcher, camera params shortcut, live HUD, and fullscreen toggle
   const previewPane = drawer.querySelector('[data-drawer-pane="preview"]');
   if (previewPane && !previewPane.querySelector('.studio-web-preview-toolbar')) {
     const camTabs = previewPane.querySelector('.drawer-camera-tabs');
     const previewStage = previewPane.querySelector('[data-camera-preview]');
     if (camTabs && previewStage) {
+      const makeIconSvg = (name, fallbackPath) => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 256 256');
+        svg.setAttribute('class', 'studio-icon');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = (typeof studioIcons !== 'undefined' && studioIcons[name]) ? studioIcons[name] : fallbackPath;
+        return svg;
+      };
+
       const toolbar = el('div', { class: 'studio-web-preview-toolbar' });
+      const rightGroup = el('div', { class: 'studio-web-preview-right' });
       const orientBar = el('div', {
         class: 'studio-web-orient-tabs',
         role: 'radiogroup',
@@ -175,8 +185,75 @@ export async function installStudioWeb(options) {
         });
         orientBar.append(btn);
       });
+
+      const paramsBtn = el('button', {
+        type: 'button',
+        class: 'studio-web-preview-params',
+        'aria-label': '拍摄参数',
+      });
+      paramsBtn.append(
+        makeIconSvg('sliders-horizontal', '<path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Z"/>'),
+        el('span', {}, '拍摄参数'),
+      );
+      paramsBtn.addEventListener('click', () => {
+        const activeEntry = shell.querySelector('.web-device-entry:has(.web-side-device.is-active)') || shell.querySelector('.web-device-entry');
+        const camItem = activeEntry?.querySelector('[data-device-menu-target="camera"]');
+        if (camItem) {
+          camItem.click();
+          document.querySelector('.web-device-access-layer')?.setAttribute('hidden', '');
+        }
+      });
+
+      rightGroup.append(orientBar, paramsBtn);
       camTabs.before(toolbar);
-      toolbar.append(camTabs, orientBar);
+      toolbar.append(camTabs, rightGroup);
+
+      // Bottom-left live stream telemetry HUD (matching Mobile Live Preview)
+      const streamHud = el('div', { class: 'studio-web-stream-hud' });
+      const hudSpec = el('span', { 'data-web-stream-spec': '' }, '1920×1080 · 30fps');
+      const hudLatency = el('b', {}, '18 ms · USB');
+      streamHud.append(el('i', { 'aria-hidden': 'true' }), hudSpec, hudLatency);
+      previewStage.append(streamHud);
+
+      const syncStreamHud = () => {
+        const activeTab = camTabs.querySelector('button.is-active')?.dataset.cameraTab || 'Camera 1';
+        if (activeTab === '双目') {
+          hudSpec.textContent = '双路 360p · 30fps';
+        } else if (activeTab === 'Camera 2') {
+          hudSpec.textContent = '1280×720 · 30fps';
+        } else {
+          hudSpec.textContent = '1920×1080 · 30fps';
+        }
+      };
+      camTabs.addEventListener('click', () => queueMicrotask(syncStreamHud));
+      syncStreamHud();
+
+      // Bottom-right fullscreen button
+      const fsBtn = el('button', {
+        type: 'button',
+        class: 'studio-web-fullscreen-btn',
+        'aria-pressed': 'false',
+        'aria-label': '全屏',
+      });
+      const syncFsBtn = (expanded) => {
+        fsBtn.setAttribute('aria-pressed', String(expanded));
+        fsBtn.replaceChildren(
+          makeIconSvg(expanded ? 'corners-in' : 'corners-out', ''),
+          el('span', {}, expanded ? '退出全屏' : '全屏'),
+        );
+      };
+      syncFsBtn(false);
+      fsBtn.addEventListener('click', () => {
+        const expanded = previewPane.classList.toggle('is-fullscreen');
+        syncFsBtn(expanded);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && previewPane.classList.contains('is-fullscreen')) {
+          previewPane.classList.remove('is-fullscreen');
+          syncFsBtn(false);
+        }
+      });
+      previewStage.append(fsBtn);
     }
   }
 
@@ -424,8 +501,43 @@ export async function installStudioWeb(options) {
     drawer.querySelector(`[data-drawer-folder-file="${webFile}"]`)?.click();
   }
 
+  // Allow clicking PC Camera1/2 (-> Live Preview) and expansion module tags (-> ToF Ranging) in Device Status
+  drawer.querySelectorAll('.web-status-modules b').forEach(tag => {
+    const label = tag.textContent.trim();
+    const isExt = /扩展模组|Extension|ToF/i.test(label);
+    const isCam1 = /^Camera\s*1$/i.test(label);
+    const isCam2 = /^Camera\s*2$/i.test(label);
+    if (!isExt && !isCam1 && !isCam2) return;
+    tag.classList.add('is-ext-link');
+    tag.setAttribute('role', 'button');
+    tag.setAttribute('tabindex', '0');
+    tag.title = isExt ? '打开拓展模组设置' : `打开 ${label} 实时预览`;
+    if (!tag.querySelector('.studio-web-ext-arrow')) {
+      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      arrow.setAttribute('viewBox', '0 0 256 256');
+      arrow.setAttribute('class', 'studio-web-ext-arrow');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML = (typeof studioIcons !== 'undefined' && studioIcons['caret-right'])
+        ? studioIcons['caret-right']
+        : '<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>';
+      tag.append(arrow);
+    }
+    const openTarget = () => {
+      if (isExt) {
+        const activeEntry = shell.querySelector('.web-device-entry:has(.web-side-device.is-active)') || shell.querySelector('.web-device-entry');
+        activeEntry?.querySelector('[data-device-menu-target="tof"]')?.click();
+      } else {
+        drawer.querySelector('[data-drawer-tab="preview"]')?.click();
+        const camTab = isCam2 ? 'Camera 2' : 'Camera 1';
+        drawer.querySelector(`[data-camera-tab="${camTab}"]`)?.click();
+      }
+    };
+    tag.addEventListener('click', openTarget);
+    tag.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTarget(); } });
+  });
+
   const webSetting = options.get('webSetting');
-  if (webSetting && ['info', 'wifi', 'capture', 'camera', 'firmware', 'reset', 'unpair'].includes(webSetting)) {
+  if (webSetting && ['info', 'wifi', 'capture', 'camera', 'tof', 'firmware', 'reset', 'unpair'].includes(webSetting)) {
     const activeEntry = shell.querySelector('.web-device-entry:has(.web-side-device.is-active)') || shell.querySelector('.web-device-entry');
     activeEntry?.querySelector(`[data-device-menu-target="${webSetting}"]`)?.click();
     if (options.get('webDialog') !== 'password') {
