@@ -139,6 +139,47 @@ export async function installStudioWeb(options) {
     metrics.replaceChildren(storageCard, tempCard, linkCard);
   }
 
+  // Page 2: PC Live Preview — add 4-mode orientation switcher alongside camera tabs
+  const previewPane = drawer.querySelector('[data-drawer-pane="preview"]');
+  if (previewPane && !previewPane.querySelector('.studio-web-preview-toolbar')) {
+    const camTabs = previewPane.querySelector('.drawer-camera-tabs');
+    const previewStage = previewPane.querySelector('[data-camera-preview]');
+    if (camTabs && previewStage) {
+      const toolbar = el('div', { class: 'studio-web-preview-toolbar' });
+      const orientBar = el('div', {
+        class: 'studio-web-orient-tabs',
+        role: 'radiogroup',
+        'aria-label': '画面方向',
+      });
+      previewStage.dataset.orientation = 'normal';
+      [
+        ['normal', '正常'],
+        ['mirror', '镜像'],
+        ['flip', '翻转'],
+        ['rotate180', '180° 翻转'],
+      ].forEach(([key, label]) => {
+        const btn = el('button', {
+          type: 'button',
+          role: 'radio',
+          'data-orient': key,
+          'aria-checked': String(key === 'normal'),
+          class: key === 'normal' ? 'is-active' : '',
+        }, label);
+        btn.addEventListener('click', () => {
+          previewStage.dataset.orientation = key;
+          for (const b of orientBar.children) {
+            const on = b.dataset.orient === key;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-checked', String(on));
+          }
+        });
+        orientBar.append(btn);
+      });
+      camTabs.before(toolbar);
+      toolbar.append(camTabs, orientBar);
+    }
+  }
+
   // Optimize PC Firmware Update: rich "update available (v1.1.0)" layout with release notes & pre-update checks
   const firmwarePanel = drawer.querySelector('[data-setting-panel="firmware"]');
   if (firmwarePanel && !firmwarePanel.querySelector('.studio-web-ota-hero')) {
@@ -170,6 +211,15 @@ export async function installStudioWeb(options) {
       return svg;
     };
 
+    const makeModSvg = (paths) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('class', 'studio-web-ota-mod-svg');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = paths;
+      return svg;
+    };
+
     const hero = el('section', { class: 'studio-web-ota-hero' });
     const heroLeft = el('div', { class: 'studio-web-ota-hero-left' });
     const badge = el('span', { class: 'studio-web-ota-icon', 'aria-hidden': 'true' });
@@ -177,30 +227,18 @@ export async function installStudioWeb(options) {
     const heroText = el('div', { class: 'studio-web-ota-hero-text' });
     const titleRow = el('div', { class: 'studio-web-ota-title-row' });
     titleRow.append(el('strong', {}, 'v1.1.0'), el('span', { class: 'studio-web-ota-pill' }, '发现新版本'));
-    heroText.append(titleRow, el('p', {}, '当前版本 v1.0.0 · 128 MB · 发布于 2026-11-12'));
+    heroText.append(
+      titleRow,
+      el('p', {}, '当前版本 v1.0.0 · 128 MB · 发布于 2026-11-12 · 主板从云端升级，协处理器固件随主板包下发。'),
+    );
     heroLeft.append(badge, heroText);
     hero.append(heroLeft);
-    if (startBtn) {
-      startBtn.textContent = '开始更新';
-      hero.append(startBtn);
-    }
-
-    const notes = el('section', { class: 'studio-web-ota-card' });
-    notes.append(el('h3', {}, '更新内容'));
-    const ul = el('ul', { class: 'studio-web-ota-notes' });
-    [
-      '提升 Camera 2 双目预览稳定性',
-      '优化 Wi‑Fi AP 连接和大文件传输',
-      '修复部分情况下录制停止失败的问题',
-    ].forEach(item => ul.append(el('li', {}, item)));
-    notes.append(ul);
 
     const checks = el('section', { class: 'studio-web-ota-card' });
     checks.append(el('h3', {}, '更新前检查'));
     const checkList = el('div', { class: 'studio-web-ota-checks' });
     [
       ['USB 连接', 'USB RNDIS · 已就绪'],
-      ['设备电量', '86% · 满足 30% 要求'],
       ['可用存储', '21.2 GB · 空间充足'],
     ].forEach(([label, detail]) => {
       const row = el('div', { class: 'studio-web-ota-check-row' });
@@ -211,13 +249,53 @@ export async function installStudioWeb(options) {
     });
     checks.append(checkList);
 
+    // Module Card 1: Mainboard
+    const mainCard = el('section', { class: 'studio-web-ota-card studio-web-ota-module' });
+    const mainHead = el('div', { class: 'studio-web-ota-mod-head' });
+    const mainTitle = el('div', { class: 'studio-web-ota-mod-title' });
+    const mainIcon = el('span', { class: 'studio-web-ota-mod-icon', 'aria-hidden': 'true' });
+    mainIcon.append(makeModSvg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="16.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><path d="M7 9.5h5M7 14.5h3.5"/>'));
+    mainTitle.append(mainIcon, el('strong', {}, '主板'));
+    const mainCheck = el('button', { type: 'button', class: 'studio-web-ota-mod-link' }, '检查云端更新');
+    mainHead.append(mainTitle, mainCheck);
+    const ul = el('ul', { class: 'studio-web-ota-notes' });
+    [
+      '提升 Camera 2 双目预览稳定性',
+      '优化 Wi‑Fi AP 连接和大文件传输',
+      '修复部分情况下录制停止失败的问题',
+    ].forEach(item => ul.append(el('li', {}, item)));
+    const mainActions = el('div', { class: 'studio-web-ota-mod-actions' });
+    const mainLocalBtn = el('button', { type: 'button', class: 'studio-web-ota-secondary' }, '选择主板 .swu');
+    mainActions.append(mainLocalBtn);
+    if (startBtn) {
+      startBtn.textContent = '开始更新';
+      mainActions.append(startBtn);
+    }
+    mainCard.append(mainHead, ul, mainActions);
+
+    // Module Card 2: Coprocessor
+    const coCard = el('section', { class: 'studio-web-ota-card studio-web-ota-module' });
+    const coHead = el('div', { class: 'studio-web-ota-mod-head' });
+    const coTitle = el('div', { class: 'studio-web-ota-mod-title' });
+    const coIcon = el('span', { class: 'studio-web-ota-mod-icon', 'aria-hidden': 'true' });
+    coIcon.append(makeModSvg('<rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M9.5 16.5h5M9.5 8h5"/>'));
+    coTitle.append(coIcon, el('strong', {}, '协处理器'));
+    coHead.append(coTitle, el('span', { class: 'studio-web-ota-mod-ver' }, '当前 v2.2.0'));
+    const coDesc = el('p', { class: 'studio-web-ota-mod-desc' }, '协处理器不走云端：主板包里带了就用设备包列表里的固件直接安装。');
+    const coActions = el('div', { class: 'studio-web-ota-mod-actions' });
+    const coLocalBtn = el('button', { type: 'button', class: 'studio-web-ota-secondary' }, '选择协处理器 .bin');
+    const coUpdateBtn = el('button', { type: 'button', class: 'web-primary' }, '开始更新');
+    if (startBtn) coUpdateBtn.addEventListener('click', () => startBtn.click());
+    coActions.append(coLocalBtn, coUpdateBtn);
+    coCard.append(coHead, coDesc, coActions);
+
     const warn = el('p', { class: 'studio-web-ota-warn' }, '更新过程中请保持 USB 连接且不要关闭眼镜，安装完成后设备将自动重启。');
 
     if (statusBox) {
-      statusBox.before(hero);
-      statusBox.after(notes, checks, warn);
+      statusBox.before(hero, checks);
+      statusBox.after(mainCard, coCard, warn);
     } else {
-      firmwarePanel.append(hero, notes, checks, warn);
+      firmwarePanel.append(hero, checks, mainCard, coCard, warn);
     }
   }
 
@@ -290,6 +368,7 @@ export async function installStudioWeb(options) {
             });
             pills.append(btn);
           }
+          select.addEventListener('change', syncPills);
           syncPills();
           select.hidden = true;
           row.append(pills);

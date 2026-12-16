@@ -11,7 +11,39 @@ export async function installIonicPreview(screen, icon) {
   const info = screen.querySelector('.preview-information');
   const controlBar = screen.querySelector('.preview-control-bar');
 
-  scroll.append(modeTabs, viewport, dualWarning, info, controlBar);
+  const orientBar = element('div', {
+    class: 'studio-preview-orient',
+    role: 'radiogroup',
+    'aria-label': '画面方向',
+  });
+  const orientModes = [
+    ['normal', '正常'],
+    ['mirror', '镜像'],
+    ['flip', '翻转'],
+    ['rotate180', '180° 翻转'],
+  ];
+  viewport.dataset.orientation = 'normal';
+  orientModes.forEach(([key, label]) => {
+    const btn = element('button', {
+      type: 'button',
+      role: 'radio',
+      'data-orient': key,
+      'aria-checked': String(key === 'normal'),
+      class: key === 'normal' ? 'is-active' : '',
+    });
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      viewport.dataset.orientation = key;
+      for (const b of orientBar.children) {
+        const on = b.dataset.orient === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', String(on));
+      }
+    });
+    orientBar.append(btn);
+  });
+
+  scroll.append(modeTabs, viewport, orientBar, dualWarning, info, controlBar);
   head.after(scroll);
 
   replaceSegment(modeTabs, 'data-preview-mode', 'ionic-preview-modes', setLivePreviewMode);

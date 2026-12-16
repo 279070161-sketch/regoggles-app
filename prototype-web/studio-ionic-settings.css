@@ -28,7 +28,7 @@
   border-bottom: 0;
 }
 
-.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button {
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head>button {
   width: var(--studio-touch-target);
   height: var(--studio-touch-target);
   margin: 0;
@@ -41,16 +41,16 @@
   transition: background var(--studio-motion-fast) ease;
 }
 
-.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button:hover {
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head>button:hover {
   background: var(--studio-device-surface);
 }
 
-.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > button .studio-icon {
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head>button .studio-icon {
   width: 22px;
   height: 22px;
 }
 
-.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head > div {
+.studio :is(.device-settings-screen.studio-settings, .ota-screen.studio-ota) .settings-page-head>div {
   display: grid;
   gap: 2px;
   text-align: center;
@@ -96,8 +96,8 @@
   padding-top: 6px;
 }
 
-.studio .device-settings-screen.studio-settings .settings-scroll > *,
-.studio .ota-screen.studio-ota .ota-scroll > * {
+.studio .device-settings-screen.studio-settings .settings-scroll>*,
+.studio .ota-screen.studio-ota .ota-scroll>* {
   flex: 0 0 auto;
 }
 
@@ -134,7 +134,7 @@
   object-fit: contain;
 }
 
-.studio .device-settings-screen.studio-settings .settings-device-card > span {
+.studio .device-settings-screen.studio-settings .settings-device-card>span {
   display: grid;
   justify-items: start;
   gap: 4px;
@@ -208,9 +208,9 @@
   display: grid;
 }
 
-.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button,
-.studio .device-settings-screen.studio-settings .settings-list > button,
-.studio .device-settings-screen.studio-settings.is-subpage [data-settings-panel="info"] .settings-list > button {
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list>button,
+.studio .device-settings-screen.studio-settings .settings-list>button,
+.studio .device-settings-screen.studio-settings.is-subpage [data-settings-panel="info"] .settings-list>button {
   width: 100%;
   height: auto;
   min-height: 54px;
@@ -226,16 +226,16 @@
   transition: background var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button:last-child,
-.studio .device-settings-screen.studio-settings .settings-list > button:last-child {
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list>button:last-child,
+.studio .device-settings-screen.studio-settings .settings-list>button:last-child {
   border-bottom: 0;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button:hover {
+.studio .device-settings-screen.studio-settings .settings-list>button:hover {
   background: #f7fafb;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > .settings-row-icon {
+.studio .device-settings-screen.studio-settings .settings-list>button>.settings-row-icon {
   flex: 0 0 22px;
   width: 22px;
   height: 22px;
@@ -246,13 +246,13 @@
   place-items: center;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > .settings-row-icon .studio-icon {
+.studio .device-settings-screen.studio-settings .settings-list>button>.settings-row-icon .studio-icon {
   width: 20px;
   height: 20px;
 }
 
-.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list > button > b,
-.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) {
+.studio .device-settings-screen.studio-settings [data-settings-menu] .settings-list>button>b,
+.studio .device-settings-screen.studio-settings .settings-list>button>span:not(.settings-row-icon):not(.studio-ota-badge) {
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--studio-text-body);
@@ -261,26 +261,26 @@
   text-align: left;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) {
+.studio .device-settings-screen.studio-settings .settings-list>button>span:not(.settings-row-icon):not(.studio-ota-badge) {
   display: grid;
   justify-items: start;
   gap: 2px;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) b {
+.studio .device-settings-screen.studio-settings .settings-list>button>span:not(.settings-row-icon):not(.studio-ota-badge) b {
   font-size: var(--studio-text-body);
   font-weight: 500;
   color: var(--studio-device-ink);
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > span:not(.settings-row-icon):not(.studio-ota-badge) small {
+.studio .device-settings-screen.studio-settings .settings-list>button>span:not(.settings-row-icon):not(.studio-ota-badge) small {
   margin: 0;
   font-size: 11px;
   font-weight: 400;
   color: var(--studio-caption-ink);
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > em {
+.studio .device-settings-screen.studio-settings .settings-list>button>em {
   flex: 0 0 auto;
   font-style: normal;
   font-size: var(--studio-text-meta);
@@ -288,7 +288,7 @@
   white-space: nowrap;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > .studio-ota-badge {
+.studio .device-settings-screen.studio-settings .settings-list>button>.studio-ota-badge {
   flex: 0 0 auto;
   padding: 2px 8px;
   border-radius: 999px;
@@ -299,7 +299,7 @@
   white-space: nowrap;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > i {
+.studio .device-settings-screen.studio-settings .settings-list>button>i {
   display: grid;
   place-items: center;
   color: #9ba7ae;
@@ -307,13 +307,13 @@
   font-size: 15px;
 }
 
-.studio .device-settings-screen.studio-settings .settings-list > button > i .studio-icon {
+.studio .device-settings-screen.studio-settings .settings-list>button>i .studio-icon {
   width: 15px;
   height: 15px;
 }
 
 /* Danger / Device Management Actions */
-.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button {
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions>button {
   width: 100%;
   height: auto;
   min-height: 50px;
@@ -328,21 +328,21 @@
   transition: background var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button:last-child {
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions>button:last-child {
   border-bottom: 0;
 }
 
-.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button:hover {
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions>button:hover {
   background: #f7fafb;
 }
 
-.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button b {
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions>button b {
   font-size: var(--studio-text-body);
   font-weight: 600;
   color: var(--studio-device-ink);
 }
 
-.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions > button[data-action="unpair-device"] b {
+.studio .device-settings-screen.studio-settings .danger-settings.settings-primary-actions>button[data-action="unpair-device"] b {
   color: #b42d29;
 }
 
@@ -364,7 +364,7 @@
   overflow: hidden;
 }
 
-.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid > span {
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid>span {
   min-height: 52px;
   display: flex;
   flex-direction: row;
@@ -378,7 +378,7 @@
   background: var(--studio-white);
 }
 
-.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid > span:last-child {
+.studio .device-settings-screen.studio-settings.is-subpage .settings-info-grid>span:last-child {
   border-bottom: 0;
 }
 
@@ -407,7 +407,7 @@
   gap: 12px;
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-card > header {
+.studio .device-settings-screen.studio-settings .wifi-preference-card>header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -415,17 +415,17 @@
   padding: 2px 4px 0;
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-card > header b {
+.studio .device-settings-screen.studio-settings .wifi-preference-card>header b {
   font-size: var(--studio-text-meta);
   font-weight: var(--studio-weight-bold);
   color: var(--studio-caption-ink);
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-card > header small {
+.studio .device-settings-screen.studio-settings .wifi-preference-card>header small {
   display: none;
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-card > header em {
+.studio .device-settings-screen.studio-settings .wifi-preference-card>header em {
   height: auto;
   padding: 2px 8px;
   border-radius: 999px;
@@ -486,7 +486,7 @@
   color: var(--studio-accent);
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-options button > span {
+.studio .device-settings-screen.studio-settings .wifi-preference-options button>span {
   display: grid;
   gap: 2px;
   min-width: 0;
@@ -506,7 +506,7 @@
 }
 
 /* Standard Radio indicator (circle with concentric dot when selected) */
-.studio .device-settings-screen.studio-settings .wifi-preference-options button > i {
+.studio .device-settings-screen.studio-settings .wifi-preference-options button>i {
   position: static;
   width: 20px;
   height: 20px;
@@ -519,7 +519,7 @@
   transition: border-color var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-options button > i::after {
+.studio .device-settings-screen.studio-settings .wifi-preference-options button>i::after {
   content: "";
   width: 10px;
   height: 10px;
@@ -529,13 +529,13 @@
   transition: transform var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active > i {
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active>i {
   border-width: 2px;
   border-color: var(--studio-accent);
   background: var(--studio-white);
 }
 
-.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active > i::after {
+.studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active>i::after {
   transform: scale(1);
 }
 
@@ -584,6 +584,35 @@
   background: transparent;
 }
 
+.studio .device-settings-screen.studio-settings .studio-cam-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--studio-device-surface);
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-tabs button {
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--studio-device-muted);
+  font-family: var(--studio-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-tabs button.is-active {
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-weight: var(--studio-weight-bold);
+  box-shadow: 0 1px 4px rgba(17, 24, 28, 0.08);
+}
+
 .studio-cam-list {
   display: grid;
   border: 1px solid var(--studio-nav-line);
@@ -592,24 +621,51 @@
   overflow: hidden;
 }
 
-.studio .device-settings-screen.studio-settings .studio-cam-list > label {
+.studio .device-settings-screen.studio-settings .studio-cam-list>label {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 56px;
+  min-height: 54px;
   padding: 10px 14px;
   border-bottom: 1px solid #f0f3f4;
   font-size: var(--studio-text-body);
   font-weight: 500;
   color: var(--studio-device-ink);
+  cursor: pointer;
+  transition: background var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings .studio-cam-list > label:last-child {
+.studio .device-settings-screen.studio-settings .studio-cam-list>label:active {
+  background: var(--studio-page-surface);
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-list>label:last-child {
   border-bottom: 0;
 }
 
-.studio .device-settings-screen.studio-settings .studio-cam-list > label > span {
+.studio .device-settings-screen.studio-settings .studio-cam-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-device-muted);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-dropdown .studio-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--studio-caption-ink);
+}
+
+.studio .device-settings-screen.studio-settings .studio-cam-list>label>span {
   padding: 0;
   white-space: nowrap;
 }
@@ -659,7 +715,7 @@
   font-weight: var(--studio-weight-bold);
 }
 
-.studio .device-settings-screen.studio-settings .app-camera-form > p {
+.studio .device-settings-screen.studio-settings .app-camera-form>p {
   margin: -4px 0 0;
   text-align: center;
   font-size: var(--studio-text-meta);
@@ -667,7 +723,7 @@
   color: var(--studio-device-ink);
 }
 
-.studio .device-settings-screen.studio-settings .app-camera-form > p:empty {
+.studio .device-settings-screen.studio-settings .app-camera-form>p:empty {
   display: none;
 }
 
@@ -685,7 +741,7 @@
   gap: 12px;
 }
 
-.studio .device-settings-screen.studio-settings .capture-config-row > span {
+.studio .device-settings-screen.studio-settings .capture-config-row>span {
   display: grid;
   gap: 4px;
 }
@@ -740,7 +796,7 @@
   cursor: pointer;
 }
 
-.studio .device-settings-screen.studio-settings .capture-dropdown-options label + label {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label+label {
   border-top: 1px solid #f0f3f4;
 }
 
@@ -753,7 +809,7 @@
 }
 
 /* Standard Checkbox indicator (rounded square with checkmark when checked) */
-.studio .device-settings-screen.studio-settings .capture-dropdown-options label > .studio-check-circle {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label>.studio-check-circle {
   flex: 0 0 20px;
   width: 20px;
   height: 20px;
@@ -768,7 +824,7 @@
   transition: background var(--studio-motion-fast) ease, border-color var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease;
 }
 
-.studio .device-settings-screen.studio-settings .capture-dropdown-options label > .studio-check-circle .studio-icon {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label>.studio-check-circle .studio-icon {
   display: block;
   width: 13px;
   height: 13px;
@@ -777,20 +833,20 @@
   stroke-width: 10px;
 }
 
-.studio .device-settings-screen.studio-settings .capture-dropdown-options input:checked + .studio-check-circle {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options input:checked+.studio-check-circle {
   border-color: transparent;
   background: var(--studio-accent);
   color: var(--studio-on-accent);
 }
 
-.studio .device-settings-screen.studio-settings .capture-dropdown-options input:disabled + .studio-check-circle {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options input:disabled+.studio-check-circle {
   border-color: transparent;
   background: #dde5e8;
   color: #6e7c85;
   opacity: 1;
 }
 
-.studio .device-settings-screen.studio-settings .capture-dropdown-options label > span:last-child {
+.studio .device-settings-screen.studio-settings .capture-dropdown-options label>span:last-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -810,6 +866,127 @@
 /* =====================================================
    OTA FIRMWARE UPDATE SCREEN
    ===================================================== */
+.studio .ota-screen.studio-ota .studio-ota-hero-hint {
+  margin: 8px 0 0;
+  max-width: 290px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--studio-caption-ink);
+}
+
+.studio .ota-screen.studio-ota .studio-ota-module-card {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--studio-nav-line);
+  border-radius: var(--studio-radius-panel);
+  background: var(--studio-white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-title strong {
+  font-size: 15px;
+  font-weight: var(--studio-weight-bold);
+  color: var(--studio-device-ink);
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-link {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-device-muted);
+  font-family: var(--studio-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-link:hover {
+  color: var(--studio-device-ink);
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-version {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--studio-caption-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--studio-caption-ink);
+}
+
+.studio .ota-screen.studio-ota .ota-notes.is-embedded {
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--studio-page-surface);
+}
+
+.studio .ota-screen.studio-ota .ota-notes.is-embedded h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--studio-device-muted);
+}
+
+.studio .ota-screen.studio-ota .studio-ota-mod-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio .ota-screen.studio-ota .studio-ota-co-btn {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .studio .ota-screen.studio-ota .ota-hero {
   margin: 0;
   padding: 22px 18px 20px;
@@ -838,7 +1015,7 @@
   height: 26px;
 }
 
-.studio .ota-screen.studio-ota .ota-hero > small {
+.studio .ota-screen.studio-ota .ota-hero>small {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--studio-white);
@@ -913,7 +1090,7 @@
   gap: 10px;
 }
 
-.studio .ota-screen.studio-ota .ota-checks > span {
+.studio .ota-screen.studio-ota .ota-checks>span {
   display: grid;
   grid-template-columns: 24px auto minmax(0, 1fr);
   align-items: center;
@@ -924,7 +1101,7 @@
   font-size: 13px;
 }
 
-.studio .ota-screen.studio-ota .ota-checks > span > i {
+.studio .ota-screen.studio-ota .ota-checks>span>i {
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -937,12 +1114,12 @@
   place-items: center;
 }
 
-.studio .ota-screen.studio-ota .ota-checks > span.is-ready > i {
+.studio .ota-screen.studio-ota .ota-checks>span.is-ready>i {
   background: var(--studio-accent-soft);
   color: var(--studio-accent);
 }
 
-.studio .ota-screen.studio-ota .ota-checks > span > i .studio-icon {
+.studio .ota-screen.studio-ota .ota-checks>span>i .studio-icon {
   width: 13px;
   height: 13px;
 }
@@ -976,7 +1153,7 @@
   font-size: var(--studio-text-body);
 }
 
-.studio .ota-screen.studio-ota .ota-progress > i {
+.studio .ota-screen.studio-ota .ota-progress>i {
   display: block;
   height: 7px;
   margin: 0;
@@ -985,26 +1162,26 @@
   overflow: hidden;
 }
 
-.studio .ota-screen.studio-ota .ota-progress > i > span {
+.studio .ota-screen.studio-ota .ota-progress>i>span {
   display: block;
   height: 100%;
   border-radius: 999px;
   background: var(--studio-accent);
 }
 
-.studio .ota-screen.studio-ota .ota-progress > p {
+.studio .ota-screen.studio-ota .ota-progress>p {
   margin: 0;
   font-size: var(--studio-text-meta);
   color: var(--studio-caption-ink);
 }
 
-.studio .ota-screen.studio-ota .ota-progress > div {
+.studio .ota-screen.studio-ota .ota-progress>div {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 
-.studio .ota-screen.studio-ota .ota-progress > div span {
+.studio .ota-screen.studio-ota .ota-progress>div span {
   padding: 6px 4px;
   border-radius: 10px;
   background: var(--studio-device-surface);
@@ -1014,7 +1191,7 @@
   color: var(--studio-caption-ink);
 }
 
-.studio .ota-screen.studio-ota .ota-progress > div span.is-active {
+.studio .ota-screen.studio-ota .ota-progress>div span.is-active {
   background: var(--studio-accent-soft);
   color: var(--studio-on-accent);
 }
@@ -1146,7 +1323,7 @@
   box-shadow: 0 0 0 3px var(--studio-accent-soft);
 }
 
-.studio #rename-sheet > div:last-child {
+.studio #rename-sheet>div:last-child {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
@@ -1165,11 +1342,38 @@
   font-weight: 600;
 }
 
+.studio #message-sheet .message-sheet-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.studio #message-sheet .message-sheet-actions > button {
+  flex: 1;
+  height: 46px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  font-family: var(--studio-font);
+  font-size: var(--studio-text-body);
+  font-weight: var(--studio-weight-bold);
+  cursor: pointer;
+}
+
+.studio #message-sheet .message-sheet-actions > button[hidden] {
+  display: none;
+}
+
+.studio #message-sheet .secondary-button {
+  background: var(--studio-device-surface);
+  color: var(--studio-device-ink);
+}
+
 .studio #rename-sheet .primary-button,
 .studio #message-sheet .primary-button {
   width: 100%;
   height: 46px;
-  margin: 4px 0 0;
+  margin: 0;
   border: 0;
   border-radius: var(--studio-radius-control);
   background: var(--studio-accent);
@@ -1179,6 +1383,7 @@
   font-weight: var(--studio-weight-bold);
 }
 
-.studio #rename-sheet .primary-button {
-  margin-top: 0;
+.studio #message-sheet .primary-button.is-danger {
+  background: #d93832;
+  color: var(--studio-white);
 }

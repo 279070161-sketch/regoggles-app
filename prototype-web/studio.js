@@ -72,19 +72,7 @@
   const deviceMeta = create('span', 'studio-switch-meta', '');
   const connectionIcon = create('span', 'studio-connection-icon', '');
   const connectionStatus = create('span', 'studio-device-connection', '');
-  const battery = create('span', 'studio-battery', '');
-  const batteryValue = create('b', 'studio-battery-value', '');
-  const batteryIcon = icon('battery-empty');
-  const batteryFill = document.createElementNS(batteryIcon.namespaceURI, 'rect');
-  const batteryFillWidth = 152;
-  batteryFill.setAttribute('class', 'studio-battery-fill');
-  batteryFill.setAttribute('x', '40');
-  batteryFill.setAttribute('y', '88');
-  batteryFill.setAttribute('height', '80');
-  batteryFill.setAttribute('rx', '8');
-  batteryIcon.append(batteryFill);
-  battery.append(batteryIcon, batteryValue);
-  deviceMeta.append(connectionIcon, connectionStatus, battery);
+  deviceMeta.append(connectionIcon, connectionStatus);
   deviceName.parentElement.append(deviceMeta);
   deviceSwitch.querySelector(':scope > b').replaceWith(icon('caret-down'));
 
@@ -105,9 +93,9 @@
   deviceOverview.querySelector('header').classList.add('sr-only');
   const moduleStatus = create('div', 'studio-module-status', '');
   hud.querySelectorAll('.hud-node').forEach(node => {
-    const [name, state] = node.textContent.split('·').map(text => text.trim());
+    const [name] = node.textContent.split('·').map(text => text.trim());
     node.className = 'studio-module';
-    node.replaceChildren(node.querySelector('i'), create('b', '', name), create('small', '', state));
+    node.replaceChildren(node.querySelector('i'), create('b', '', name));
     moduleStatus.append(node);
   });
   const modules = create('div', 'studio-modules', '');
@@ -164,15 +152,10 @@
 
   function syncDeviceState() {
     const status = statusSource.textContent;
-    const capacity = status.match(/\d+\s*%/)?.[0].replace(/\s/g, '');
     const connection = status.split('·')[0].replace(/^(蓝牙|Wi-Fi)\s*|\d+\s*%/g, '').trim();
     connectionStatus.textContent = connection;
     connectionIcon.replaceChildren(icon(connectionMode.textContent === 'Wi-Fi' ? 'wifi-high' : 'bluetooth'));
-    deviceSwitch.setAttribute('aria-label', ['切换设备', deviceName.textContent, connection, capacity && '电量 ' + capacity].filter(Boolean).join('，'));
-    battery.hidden = !capacity;
-    batteryValue.textContent = capacity || '';
-    const batteryPercent = Math.min(100, parseInt(capacity || '0', 10));
-    batteryFill.setAttribute('width', String(batteryFillWidth * batteryPercent / 100));
+    deviceSwitch.setAttribute('aria-label', ['切换设备', deviceName.textContent, connection].filter(Boolean).join('，'));
     const network = wifiConnected ? 'Wi-Fi' : 'Wi-Fi 未连接';
     document.querySelector('#preview-device-label').textContent = deviceName.textContent + ' · ' + network;
   }
@@ -186,6 +169,103 @@
   captureSection.querySelectorAll('.capture-grid button').forEach((button, index) => {
     replaceGraphic(button, captureIcons[index]);
   });
+
+  const captureHeaderMeta = captureSection.querySelector(':scope > header > small');
+  if (captureHeaderMeta) {
+    const previewSpec = previewInfo.querySelector('small');
+    let activeCam = 'Camera 1';
+    captureSection.dataset.activeCamera = activeCam;
+
+    const trigger = create('button', 'studio-camera-trigger', '');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    const triggerLabel = create('span', '', activeCam);
+    trigger.append(triggerLabel, icon('caret-down'));
+    captureHeaderMeta.replaceWith(trigger);
+
+    const phone = document.querySelector('#phone');
+    const scrimEl = document.querySelector('#scrim');
+    const cameraSheet = create('section', 'mini-sheet studio-camera-sheet', '');
+    cameraSheet.id = 'camera-picker-sheet';
+    cameraSheet.setAttribute('role', 'dialog');
+    cameraSheet.setAttribute('aria-modal', 'true');
+    cameraSheet.setAttribute('aria-labelledby', 'camera-picker-title');
+    cameraSheet.hidden = true;
+
+    const handle = create('div', 'sheet-handle', '');
+    const sheetHead = create('header', 'studio-camera-sheet-head', '');
+    const sheetTitle = create('h3', '', '选择采集镜头');
+    sheetTitle.id = 'camera-picker-title';
+    const closeBtn = create('button', 'studio-camera-sheet-close', '×');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', '关闭');
+    sheetHead.append(sheetTitle, closeBtn);
+
+    const optionList = create('div', 'studio-camera-options', '');
+    optionList.setAttribute('role', 'radiogroup');
+    optionList.setAttribute('aria-labelledby', 'camera-picker-title');
+
+    const closeCameraSheet = () => {
+      cameraSheet.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (scrimEl && ![...phone.querySelectorAll('.bottom-sheet, .mini-sheet')].some(s => !s.hidden)) {
+        scrimEl.hidden = true;
+      }
+    };
+
+    const cameras = [
+      { id: 'Camera 1', desc: '主镜头 · 720p@30fps' },
+      { id: 'Camera 2', desc: '副镜头 · 720p@30fps' },
+    ];
+    cameras.forEach(({ id, desc }) => {
+      const opt = create('button', id === activeCam ? 'studio-camera-option is-selected' : 'studio-camera-option', '');
+      opt.type = 'button';
+      opt.setAttribute('role', 'radio');
+      opt.setAttribute('aria-checked', String(id === activeCam));
+      opt.dataset.captureCamera = id;
+      const copy = create('span', 'studio-camera-option-copy', '');
+      copy.append(create('strong', '', id), create('small', '', desc));
+      const radio = create('i', 'studio-camera-radio', '');
+      opt.append(copy, radio);
+      opt.addEventListener('click', () => {
+        const changed = activeCam !== id;
+        activeCam = id;
+        captureSection.dataset.activeCamera = id;
+        triggerLabel.textContent = id;
+        optionList.querySelectorAll('.studio-camera-option').forEach(b => {
+          const on = b.dataset.captureCamera === id;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-checked', String(on));
+        });
+        if (previewSpec) previewSpec.textContent = `${id} · 720p@30fps`;
+        closeCameraSheet();
+        if (changed) {
+          const toast = document.querySelector('#device-toast');
+          if (toast) {
+            toast.textContent = `已切换至 ${id}`;
+            clearTimeout(trigger._toastTimer);
+            trigger._toastTimer = setTimeout(() => { toast.textContent = ''; }, 1600);
+          }
+        }
+      });
+      optionList.append(opt);
+    });
+
+    cameraSheet.append(handle, sheetHead, optionList);
+    phone.append(cameraSheet);
+
+    trigger.addEventListener('click', () => {
+      cameraSheet.hidden = false;
+      if (scrimEl) scrimEl.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    });
+    closeBtn.addEventListener('click', closeCameraSheet);
+    if (scrimEl) scrimEl.addEventListener('click', closeCameraSheet);
+    if (options.get('sheet') === 'camera-picker') {
+      trigger.click();
+    }
+  }
 
   const liveScreen = document.querySelector('.live-preview-screen');
   liveScreen.querySelector('.preview-back').replaceChildren(icon('arrow-left'));
@@ -410,7 +490,7 @@
     } else if (filePrompt === 'export') {
       showMessage('已加入导出任务', '已选文件：Capture_20261110_143208、IMG_20261110_132847.jpg。任务会在后台继续，并支持断点续传。');
     } else if (filePrompt === 'delete') {
-      showMessage('确认删除', '删除会移除眼镜内的原始文件，且无法恢复。此原型不执行真实删除。');
+      showMessage('确认删除', '删除会移除眼镜内的原始文件，且无法恢复。此原型不执行真实删除。', { confirmLabel: '确认删除', danger: true });
     } else if (filePrompt === 'share') {
       showMessage('系统分享', '文件导出完成后，将调用系统分享面板。');
     }
@@ -514,6 +594,9 @@
         }
         if (options.get('sheet') === 'rename') {
           document.querySelector('[data-action="rename-device"]')?.click();
+        }
+        if (options.get('paramSheet') === 'resolution') {
+          document.querySelector('.studio-cam-list .studio-cam-dropdown')?.click();
         }
         const promptAction = options.get('prompt');
         if (promptAction && ['factory-reset', 'unpair-device', 'local-firmware'].includes(promptAction)) {

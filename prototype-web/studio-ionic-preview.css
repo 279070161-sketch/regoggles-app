@@ -159,6 +159,19 @@
   opacity: 0.94;
   filter: none;
   transform: none;
+  transition: transform 200ms ease;
+}
+
+.studio .live-preview-screen.studio-live .video-viewport[data-orientation="mirror"] .video-feed img {
+  transform: scaleX(-1);
+}
+
+.studio .live-preview-screen.studio-live .video-viewport[data-orientation="flip"] .video-feed img {
+  transform: scaleY(-1);
+}
+
+.studio .live-preview-screen.studio-live .video-viewport[data-orientation="rotate180"] .video-feed img {
+  transform: rotate(180deg);
 }
 
 .studio .live-preview-screen.studio-live .video-viewport.is-dual .video-feed img {
@@ -167,16 +180,44 @@
 }
 
 .studio .live-preview-screen.studio-live .feed-label {
-  top: 12px;
-  left: 12px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(21, 24, 21, 0.62);
-  backdrop-filter: blur(10px);
-  color: var(--studio-camera-text);
-  font-size: 10px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
+  display: none;
+}
+
+.studio .live-preview-screen.studio-live .studio-preview-orient {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--studio-device-surface);
+  flex: none;
+}
+
+.studio .live-preview-screen.studio-live .studio-preview-orient button {
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--studio-caption-ink);
+  font-family: var(--studio-font);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--studio-motion-fast) ease, color var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
+}
+
+.studio .live-preview-screen.studio-live .studio-preview-orient button.is-active {
+  background: var(--studio-white);
+  color: var(--studio-device-ink);
+  font-weight: var(--studio-weight-bold);
+  box-shadow: 0 1px 4px rgba(17, 24, 28, 0.08);
+}
+
+.studio .live-preview-screen.studio-live.is-wifi-offline .studio-preview-orient,
+.studio .live-preview-screen.studio-live.is-fullscreen .studio-preview-orient {
+  display: none;
 }
 
 .studio .live-preview-screen.studio-live .focus-reticle {

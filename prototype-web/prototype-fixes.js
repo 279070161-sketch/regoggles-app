@@ -26,12 +26,22 @@
       if (!deviceSettings.has(id)) {
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(`regoggles-web-settings-${id}`) || '{}'); } catch { /* Ignore invalid prototype data. */ }
+        const validRes = ['1280×720', '1920×1080', '3840×2160'];
+        const pickRes = (val, fallback) => (validRes.includes(val) ? val : fallback);
         deviceSettings.set(id, {
           camera2: saved.camera2 !== false, imu: saved.imu !== false, tof: saved.tof === true,
-          photoResolution: saved.photoResolution || '4032 × 3024',
-          videoCodec: saved.videoCodec || 'H.264',
-          videoResolution: saved.videoResolution || '720p',
-          frameRate: saved.frameRate || '30 fps',
+          cameras: {
+            camera1: {
+              resolution: pickRes(saved.cameras?.camera1?.resolution, '1920×1080'),
+              videoCodec: saved.cameras?.camera1?.videoCodec || 'H.264',
+              frameRate: saved.cameras?.camera1?.frameRate || '30 fps',
+            },
+            camera2: {
+              resolution: pickRes(saved.cameras?.camera2?.resolution, '1280×720'),
+              videoCodec: saved.cameras?.camera2?.videoCodec || 'H.264',
+              frameRate: saved.cameras?.camera2?.frameRate || '30 fps',
+            },
+          },
           wifiMode: saved.wifiMode || 'ap',
           wifiConnected: saved.wifiConnected === true,
           wifiNetwork: saved.wifiNetwork || ''
@@ -71,10 +81,41 @@
         updateSummary();
         form.append(dropdown);
       } else {
+        let activeCam = 'camera1';
+        const tabs = document.createElement('div');
+        tabs.className = 'web-camera-tabs';
+        tabs.setAttribute('role', 'tablist');
+        tabs.setAttribute('aria-label', '镜头切换');
+        [['camera1', 'Camera 1'], ['camera2', 'Camera 2']].forEach(([camKey, camLabel]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.dataset.webCamTab = camKey;
+          btn.textContent = camLabel;
+          btn.classList.toggle('is-active', camKey === activeCam);
+          btn.setAttribute('aria-selected', String(camKey === activeCam));
+          btn.addEventListener('click', () => {
+            if (activeCam === camKey) return;
+            ['resolution', 'videoCodec', 'frameRate'].forEach((k) => { values.cameras[activeCam][k] = form.elements[k].value; });
+            activeCam = camKey;
+            tabs.querySelectorAll('button').forEach((b) => {
+              const on = b.dataset.webCamTab === activeCam;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-selected', String(on));
+            });
+            ['resolution', 'videoCodec', 'frameRate'].forEach((k) => {
+              form.elements[k].value = values.cameras[activeCam][k];
+              form.elements[k].dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            feedback.textContent = '';
+          });
+          tabs.append(btn);
+        });
+        form.append(tabs);
+        form.dataset.activeCam = activeCam;
         const fields = [
-          ['photoResolution', '照片分辨率', ['4032 × 3024', '1920 × 1080']],
+          ['resolution', '分辨率', ['1280×720', '1920×1080', '3840×2160']],
           ['videoCodec', '视频编码', ['H.264', 'H.265']],
-          ['videoResolution', '视频分辨率', ['720p', '1080p']],
           ['frameRate', '视频帧率', ['30 fps', '60 fps']]
         ];
         fields.forEach(([key, label, options]) => {
@@ -82,9 +123,10 @@
           const name = document.createElement('span'); name.textContent = label;
           const select = document.createElement('select'); select.name = key;
           options.forEach((value) => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); });
-          select.value = values[key];
+          select.value = values.cameras[activeCam][key];
           row.append(name, select); form.append(row);
         });
+        form._getActiveCam = () => activeCam;
       }
       const save = document.createElement('button');
       save.type = 'submit'; save.className = 'web-primary'; save.textContent = '保存设置';
@@ -97,11 +139,13 @@
           values.camera2 = form.elements.camera2.checked;
           values.imu = form.elements.imu.checked;
           values.tof = form.elements.tof.checked;
+          feedback.textContent = '设置已保存（原型演示）';
         } else {
-          ['photoResolution', 'videoCodec', 'videoResolution', 'frameRate'].forEach((key) => { values[key] = form.elements[key].value; });
+          const cam = form._getActiveCam ? form._getActiveCam() : 'camera1';
+          ['resolution', 'videoCodec', 'frameRate'].forEach((key) => { values.cameras[cam][key] = form.elements[key].value; });
+          feedback.textContent = `${cam === 'camera1' ? 'Camera 1' : 'Camera 2'} 参数已保存`;
         }
         localStorage.setItem(`regoggles-web-settings-${device.dataset.openDevice}`, JSON.stringify(values));
-        feedback.textContent = '设置已保存（原型演示）';
       });
       page.append(form);
     };
@@ -462,7 +506,6 @@
             <button type="button" data-terminal-command="AT">AT</button>
             <button type="button" data-terminal-command="AT+STATUS?">AT+STATUS?</button>
             <button type="button" data-terminal-command="AT+VERSION?">AT+VERSION?</button>
-            <button type="button" data-terminal-command="AT+BATTERY?">AT+BATTERY?</button>
             <button type="button" class="device-terminal-clear" data-terminal-clear>清屏</button>
           </div>
           <div class="device-terminal-shell">
@@ -485,8 +528,7 @@
       const responses = {
         AT: "OK",
         "AT+STATUS?": "+STATUS: READY, USB_CONNECTED\nOK",
-        "AT+VERSION?": "+VERSION: v1.0.0\nOK",
-        "AT+BATTERY?": "+BATTERY: 86%\nOK"
+        "AT+VERSION?": "+VERSION: v1.0.0\nOK"
       };
       const appendTerminalLine = (value, className) => {
         const line = document.createElement("div");

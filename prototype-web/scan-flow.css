@@ -68,7 +68,7 @@
 .success-mark{background:#f1f8e4;color:#628e09;border:1px solid #dbeabc}
 .success-stage .eyebrow{display:block;margin-bottom:7px}
 .success-stage h3{font-size:21px}
-.device-summary{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 28px;border:1px solid #e7e9e7;border-radius:8px;background:#fafbfa}
+.device-summary{display:grid;grid-template-columns:repeat(2,1fr);margin:26px 0 28px;border:1px solid #e7e9e7;border-radius:8px;background:#fafbfa}
 .device-summary span{display:grid;gap:4px;padding:13px 5px;font-size:9px;color:#8a918c;border-right:1px solid #e7e9e7}
 .device-summary span:last-child{border-right:0}
 .device-summary strong{font-size:12px;color:#303631;font-weight:600}

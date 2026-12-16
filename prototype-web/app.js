@@ -131,9 +131,26 @@ function closeSheets() {
   if (activeScreen === 'console' || activeScreen === 'connected' || activeScreen === 'live-preview') syncBottomNav('show-console');
 }
 
-function showMessage(title, body) {
+let messageConfirmHandler = null;
+function showMessage(title, body, opts = {}) {
   document.querySelector('#message-title').textContent = title;
   document.querySelector('#message-body').textContent = body;
+  const cancelBtn = document.querySelector('#message-cancel');
+  const confirmBtn = document.querySelector('#message-confirm');
+  if (cancelBtn && confirmBtn) {
+    if (opts.confirmLabel) {
+      cancelBtn.hidden = false;
+      cancelBtn.textContent = opts.cancelLabel || '取消';
+      confirmBtn.textContent = opts.confirmLabel;
+      confirmBtn.classList.toggle('is-danger', Boolean(opts.danger));
+      messageConfirmHandler = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+    } else {
+      cancelBtn.hidden = true;
+      confirmBtn.textContent = '知道了';
+      confirmBtn.classList.remove('is-danger');
+      messageConfirmHandler = null;
+    }
+  }
   messageSheet.hidden = false;
   fileWifiPrompt.hidden = true;
   connectSheet.hidden = true;
@@ -888,11 +905,12 @@ document.querySelector('#set-password-form').addEventListener('submit', event =>
 
 function updateLivePreviewFormat() {
   const dual = livePreviewMode === 'dual';
-  const resolution = dual ? '双路 360p' : (appCameraSettings.videoResolution || '720p');
-  const frameRate = dual ? '30 fps' : (appCameraSettings.frameRate || '30 fps');
+  const activeCamCfg = (appCameraSettings && appCameraSettings.camera1) ? appCameraSettings.camera1 : appCameraSettings;
+  const resolution = dual ? '双路 360p' : (activeCamCfg.resolution || '1920×1080');
+  const frameRate = dual ? '30 fps' : (activeCamCfg.frameRate || '30 fps');
   document.querySelector('#preview-resolution').textContent = `${resolution} · ${frameRate.replace(' ', '')}`;
   document.querySelector('#preview-bitrate').textContent = dual ? '2.6 Mbps' : '3.0 Mbps';
-  document.querySelector('#preview-codec').textContent = appCameraSettings.videoCodec || 'H.264';
+  document.querySelector('#preview-codec').textContent = activeCamCfg.videoCodec || 'H.264';
 }
 
 function setLivePreviewMode(mode) {
@@ -1254,8 +1272,46 @@ document.addEventListener('click', event => {
   }
   if (action === 'show-ota') showScreen('ota');
   if (action === 'close-ota') showScreen('device-settings');
-  if (action === 'factory-reset') showMessage('恢复出厂设置？', '将清除设备中的网络配置、配对信息和采集配置。设备会重启并进入等待配网状态，此操作无法撤销。');
-  if (action === 'unpair-device') showMessage('解绑设备？', '设备会从当前 App 中移除，并同步清除本地绑定信息。');
+  if (action === 'confirm-message') {
+    const fn = messageConfirmHandler;
+    messageConfirmHandler = null;
+    closeSheets();
+    if (fn) fn();
+  }
+  if (action === 'factory-reset') {
+    showMessage(
+      '恢复出厂设置？',
+      '将清除设备中的网络配置、配对信息和采集配置。设备会重启并进入等待配网状态，此操作无法撤销。',
+      {
+        confirmLabel: '确认恢复',
+        danger: true,
+        onConfirm: () => {
+          const toast = document.querySelector('#device-toast');
+          if (toast) {
+            toast.textContent = '已下发恢复出厂设置指令';
+            setTimeout(() => { toast.textContent = ''; }, 2000);
+          }
+        },
+      },
+    );
+  }
+  if (action === 'unpair-device') {
+    showMessage(
+      '解绑设备？',
+      '设备会从当前 App 中移除，并同步清除本地绑定信息。',
+      {
+        confirmLabel: '确认解绑',
+        danger: true,
+        onConfirm: () => {
+          const toast = document.querySelector('#device-toast');
+          if (toast) {
+            toast.textContent = '已解绑当前设备';
+            setTimeout(() => { toast.textContent = ''; }, 2000);
+          }
+        },
+      },
+    );
+  }
   if (action === 'local-firmware') showMessage('选择本地固件包', 'AP 直连模式支持在无互联网环境下选择经过签名校验的本地固件包。');
   if (action === 'start-ota') {
     if (!wifiConnected) {
@@ -1435,17 +1491,59 @@ renderProfileState();
 
 const appCameraForm = document.querySelector('[data-app-camera-form]');
 if (appCameraForm) {
-  const cameraKeys = ['photoResolution', 'videoCodec', 'videoResolution', 'frameRate'];
-  try { appCameraSettings = JSON.parse(localStorage.getItem('regoggles-app-camera-settings')) || {}; } catch {}
-  cameraKeys.forEach(key => {
-    if (appCameraSettings[key]) appCameraForm.elements[key].value = appCameraSettings[key];
+  const cameraKeys = ['resolution', 'videoCodec', 'frameRate'];
+  const defaultCameraSettings = {
+    camera1: { resolution: '1920×1080', videoCodec: 'H.264', frameRate: '30 fps' },
+    camera2: { resolution: '1280×720', videoCodec: 'H.264', frameRate: '30 fps' },
+  };
+  const validRes = ['1280×720', '1920×1080', '3840×2160'];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('regoggles-app-camera-settings')) || {}; } catch {}
+  const normalizeCam = (def, raw) => {
+    const merged = { ...def, ...(raw || {}) };
+    if (!validRes.includes(merged.resolution)) merged.resolution = def.resolution;
+    return merged;
+  };
+  appCameraSettings = {
+    camera1: normalizeCam(defaultCameraSettings.camera1, saved.camera1),
+    camera2: normalizeCam(defaultCameraSettings.camera2, saved.camera2),
+  };
+  let currentCam = 'camera1';
+  const loadCamToForm = (cam) => {
+    currentCam = cam;
+    cameraKeys.forEach(key => {
+      const el = appCameraForm.elements[key];
+      if (el && appCameraSettings[cam][key]) {
+        el.value = appCameraSettings[cam][key];
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    appCameraForm.querySelectorAll('[data-cam-tab]').forEach(tab => {
+      const on = tab.dataset.camTab === cam;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', String(on));
+    });
+  };
+  appCameraForm.querySelectorAll('[data-cam-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      cameraKeys.forEach(key => {
+        if (appCameraForm.elements[key]) appCameraSettings[currentCam][key] = appCameraForm.elements[key].value;
+      });
+      loadCamToForm(tab.dataset.camTab);
+      const fb = document.querySelector('[data-app-camera-feedback]');
+      if (fb) fb.textContent = '';
+    });
   });
+  loadCamToForm('camera1');
   updateLivePreviewFormat();
   appCameraForm.addEventListener('submit', event => {
     event.preventDefault();
-    appCameraSettings = Object.fromEntries(cameraKeys.map(key => [key, appCameraForm.elements[key].value]));
+    cameraKeys.forEach(key => {
+      if (appCameraForm.elements[key]) appCameraSettings[currentCam][key] = appCameraForm.elements[key].value;
+    });
     localStorage.setItem('regoggles-app-camera-settings', JSON.stringify(appCameraSettings));
     updateLivePreviewFormat();
-    document.querySelector('[data-app-camera-feedback]').textContent = '设置已保存（原型演示）';
+    const label = currentCam === 'camera1' ? 'Camera 1' : 'Camera 2';
+    document.querySelector('[data-app-camera-feedback]').textContent = `${label} 参数已保存`;
   });
 }
