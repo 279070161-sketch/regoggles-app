@@ -222,7 +222,7 @@
 
 .studio .live-preview-screen.studio-live .studio-preview-orient button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 4px rgba(17, 24, 28, 0.08);
 }
@@ -379,7 +379,7 @@
   padding: 0 24px;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: var(--studio-text-body);
@@ -388,19 +388,18 @@
   transition: background var(--studio-motion-fast) ease, transform var(--studio-motion-fast) ease;
 }
 
-.studio .live-preview-screen.studio-live .wifi-required .studio-wifi-cta:hover {
-  background: var(--studio-accent-hover);
-}
-
 .studio .live-preview-screen.studio-live .wifi-required .studio-wifi-cta:active {
   transform: scale(0.97);
 }
 
 /* Dim inactive telemetry & capture deck while Wi-Fi is offline */
+.studio .live-preview-screen.studio-live :is(.preview-information, .preview-control-bar) {
+  transition: opacity var(--studio-motion-fast) ease;
+}
+
 .studio .live-preview-screen.studio-live.is-wifi-offline .preview-information,
 .studio .live-preview-screen.studio-live.is-wifi-offline .preview-control-bar {
   opacity: 0.42;
-  transition: opacity var(--studio-motion-fast) ease;
 }
 
 .studio .live-preview-screen.studio-live.is-wifi-offline .stream-status {
@@ -487,6 +486,7 @@
 
 .studio .live-preview-screen.studio-live .preview-control-bar button:active {
   transform: scale(0.95);
+  transition-duration: var(--studio-motion-press);
 }
 
 .studio .live-preview-screen.studio-live .preview-control-bar button:focus-visible {
@@ -505,7 +505,7 @@
   transition: background var(--studio-motion-fast) ease, box-shadow var(--studio-motion-fast) ease;
 }
 
-.studio .live-preview-screen.studio-live .preview-control-bar button:hover>.studio-icon {
+.studio .live-preview-screen.studio-live .preview-control-bar button:where(:hover)>.studio-icon {
   background: #e1ecee;
 }
 
@@ -532,13 +532,9 @@
   width: 24px;
   height: 24px;
   padding: 16px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   box-shadow: 0 4px 12px rgba(141, 194, 31, 0.28);
-}
-
-.studio .live-preview-screen.studio-live .preview-control-bar .record-control:hover>.studio-icon {
-  background: var(--studio-accent-hover);
 }
 
 .studio .live-preview-screen.studio-live .preview-control-bar .record-control.is-recording {
@@ -637,7 +633,7 @@
 }
 
 .studio .live-preview-screen.studio-live.is-fullscreen .preview-control-bar .record-control>.studio-icon {
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
 }
 

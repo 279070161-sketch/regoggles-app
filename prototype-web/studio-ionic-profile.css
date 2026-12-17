@@ -36,6 +36,8 @@
 
 .studio-profile-signin {
   --background: var(--studio-accent);
+  --background-hover: var(--studio-accent-hover);
+  --background-activated: var(--studio-accent-pressed);
   --color: var(--studio-on-accent);
   --border-radius: var(--studio-radius-control);
   --box-shadow: none;
@@ -487,7 +489,7 @@
 
 .studio .studio-profile-detail .notice-green {
   background: var(--studio-accent-soft);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
 }
 
 .studio .studio-profile-detail .notification-list strong {
@@ -548,7 +550,7 @@
   margin: 0;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 14px;

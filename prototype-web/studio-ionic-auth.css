@@ -357,17 +357,13 @@
   margin: 2px 0 0;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 15px;
   font-weight: var(--studio-weight-bold);
   box-shadow: none;
   transition: background var(--studio-motion-fast) ease, transform var(--studio-motion-fast) ease, opacity var(--studio-motion-fast) ease;
-}
-
-.studio [data-screen="login"].studio-auth .primary-button:hover:not(:disabled) {
-  background: var(--studio-accent-hover);
 }
 
 .studio [data-screen="login"].studio-auth .primary-button:active:not(:disabled) {

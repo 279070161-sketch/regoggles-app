@@ -16,7 +16,6 @@
   background: var(--studio-white);
   color: var(--studio-device-ink);
   box-shadow: 0 -10px 32px rgba(23, 26, 25, 0.16);
-  animation: studio-sheet-rise 220ms cubic-bezier(0.22, 1, 0.36, 1);
   scrollbar-width: none;
 }
 
@@ -26,10 +25,6 @@
 
 .studio #wifi-sheet.studio-wifi-sheet[hidden] {
   display: none;
-}
-
-.studio.studio-card-embed #wifi-sheet.studio-wifi-sheet {
-  animation: none;
 }
 
 .studio #wifi-sheet.studio-wifi-sheet .sheet-handle {
@@ -109,6 +104,14 @@
 }
 
 /* Mode Selection Cards */
+.studio #wifi-sheet.studio-wifi-sheet [data-wifi-step="mode"] .wifi-intro::after {
+  content: "";
+  display: block;
+  height: clamp(88px, 14svh, 120px);
+  margin-top: 8px;
+  background: url("assets/scenes/wifi.webp") center / contain no-repeat;
+}
+
 .studio #wifi-sheet.studio-wifi-sheet .wifi-mode-card {
   width: 100%;
   min-height: 76px;
@@ -152,7 +155,7 @@
 
 .studio #wifi-sheet.studio-wifi-sheet .wifi-mode-card.is-recommended .wifi-mode-icon {
   background: var(--studio-white);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
 }
 
 .studio #wifi-sheet.studio-wifi-sheet .wifi-mode-icon .studio-icon {
@@ -448,7 +451,7 @@
   margin: 2px 0 0;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 15px;
@@ -490,7 +493,7 @@
   margin: 0 auto 4px;
   border-radius: 50%;
   background: var(--studio-accent-soft);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
   display: grid;
   place-items: center;
 }

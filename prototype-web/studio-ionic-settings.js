@@ -254,8 +254,9 @@ export async function installIonicSettings(icon) {
   if (otaScreen) {
     otaScreen.querySelector('[data-action="close-ota"]')?.replaceChildren(icon('arrow-left'));
 
-    const heroIcon = otaScreen.querySelector('.ota-version-icon');
-    if (heroIcon) heroIcon.replaceChildren(icon('upload-simple'));
+    otaScreen.querySelector('.ota-version-icon')?.replaceWith(element('img', {
+      class: 'studio-ota-illustration', src: 'assets/scenes/firmware.webp', alt: '',
+    }));
 
     const heroTag = otaScreen.querySelector('.ota-hero > small');
     if (heroTag) heroTag.textContent = '发现新版本';

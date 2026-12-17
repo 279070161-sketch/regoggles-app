@@ -375,6 +375,7 @@
   dock.append(exportTask, fileScreen.querySelector('.selection-toolbar'));
   fileScreen.querySelector('.bottom-nav').before(dock);
   function syncExportTask() {
+    exportTask.classList.toggle('is-paused', exportPaused);
     replaceGraphic(exportButton, exportPaused ? 'play-fill' : 'pause-fill');
     exportDetail.textContent = exportDetail.textContent.replace(/^\d+%\s*·\s*/, '');
   }
@@ -419,6 +420,27 @@
   document.querySelector('.preview-shell').prepend(desktopNav);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionDuration = parseFloat(getComputedStyle(document.body).getPropertyValue('--studio-motion-fast'));
+
+  // Run after app.js has updated the capture state. Ignore scripted demo clicks.
+  if (!document.body.classList.contains('studio-card-embed') && typeof navigator.vibrate === 'function') {
+    document.addEventListener('click', event => {
+      if (!event.isTrusted || event.pointerType !== 'touch' || reducedMotion.matches || document.hidden) return;
+      const control = event.target.closest('button, ion-segment-button');
+      if (!control || !phone.contains(control) || control.matches(':disabled, [disabled], [aria-disabled="true"]')) return;
+
+      let pulse;
+      if (control.matches('[data-preview-action="record"], [data-toggle-capture]')) {
+        if (control.hasAttribute('data-preview-action') && !wifiConnected) return;
+        pulse = control.matches('.is-running, .is-recording') ? 18 : [10, 45, 10];
+      } else if (control.matches('[data-preview-action="photo"].is-captured') && wifiConnected) {
+        pulse = 14;
+      } else if (control.matches('.bottom-nav button:not(.is-active), .studio-camera-option:not(.is-selected), ion-segment-button, [data-orient], [data-action="toggle-export"]')) {
+        pulse = 8;
+      }
+      if (pulse) navigator.vibrate(pulse);
+    });
+  }
+
   document.addEventListener('click', event => {
     if (event.target.closest('[data-action="open-live-preview"], [data-action="wifi-done"]')) syncDeviceState();
     const sourceNav = event.target.closest('.bottom-nav button')?.closest('.bottom-nav');

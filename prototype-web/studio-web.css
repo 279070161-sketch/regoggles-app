@@ -134,7 +134,7 @@ body.studio-pc .web-language-switch button {
 
 body.studio-pc .web-language-switch button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 4px rgba(23, 26, 25, 0.08);
 }
@@ -191,7 +191,7 @@ body.studio-pc .web-device-count {
   padding: 0 7px;
   border-radius: 999px;
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-size: 11px;
   font-weight: var(--studio-weight-bold);
   font-style: normal;
@@ -492,7 +492,7 @@ body.studio-pc .drawer-title-tabs button:hover {
 }
 
 body.studio-pc .drawer-title-tabs button.is-active {
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
 }
 
@@ -505,6 +505,29 @@ body.studio-pc .drawer-title-tabs button.is-active::after {
   height: 2.5px;
   border-radius: 999px;
   background: var(--studio-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.studio-pc:not(.studio-card-embed) .drawer-title-tabs button.is-active::after {
+    animation: studio-tab-indicator var(--studio-motion-fast) var(--studio-ease-out);
+  }
+
+  body.studio-pc [data-drawer-pane="preview"] .drawer-control-grid button:enabled:active {
+    transform: scale(.985);
+    transition-duration: var(--studio-motion-press);
+  }
+
+  body.studio-pc .drawer-control-grid button > :is(b, span, small) {
+    transition: color var(--studio-motion-fast), background-color var(--studio-motion-fast);
+  }
+
+  body.studio-pc:not(.studio-card-embed) .drawer-control-grid button:is(.is-running, .is-confirmed) > b {
+    animation: studio-settle var(--studio-motion-fast) var(--studio-ease-out);
+  }
+}
+
+@keyframes studio-tab-indicator {
+  from { scale: .45 1; opacity: .4; }
 }
 
 body.studio-pc .drawer-pane {
@@ -936,7 +959,7 @@ body.studio-pc [data-drawer-pane="preview"] .drawer-camera-tabs button:hover {
 
 body.studio-pc [data-drawer-pane="preview"] .drawer-camera-tabs button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 6px rgba(23, 26, 25, 0.08);
 }
@@ -971,7 +994,7 @@ body.studio-pc [data-drawer-pane="preview"] .studio-web-orient-tabs button:hover
 
 body.studio-pc [data-drawer-pane="preview"] .studio-web-orient-tabs button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 6px rgba(23, 26, 25, 0.08);
 }
@@ -1425,7 +1448,7 @@ body.studio-pc .web-device-access-dialog button[type="submit"] {
   padding: 0 20px;
   border: 0;
   border-radius: 11px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 14px;
@@ -1572,7 +1595,7 @@ body.studio-pc .web-file-select-toolbar button:hover:not(:disabled) {
 
 body.studio-pc .web-file-select-toolbar button[data-web-file-export] {
   border-color: transparent;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-weight: var(--studio-weight-bold);
 }
@@ -1780,7 +1803,7 @@ body.studio-pc .drawer-media-controls button[data-drawer-media-toggle] {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-size: 12px;
 }
@@ -1940,7 +1963,7 @@ body.studio-pc .drawer-file-detail .web-primary.drawer-wide-button {
   margin-top: 2px;
   border: 0;
   border-radius: 12px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 14px;
@@ -2120,7 +2143,7 @@ body.studio-pc .device-drawer .setting-chip-row button {
 body.studio-pc .device-drawer .setting-chip-row button.is-active {
   border-color: var(--studio-accent-line);
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
 }
 
@@ -2142,6 +2165,20 @@ body.studio-pc .web-wifi-ap p {
   font-size: 13px;
   line-height: 1.55;
   color: var(--studio-caption-ink);
+}
+
+body.studio-pc .web-wifi-settings > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.studio-pc .web-wifi-settings > p::after {
+  content: "";
+  flex: 0 0 132px;
+  height: 88px;
+  background: url("assets/scenes/wifi.webp") center / contain no-repeat;
 }
 
 body.studio-pc .web-wifi-modes {
@@ -2235,7 +2272,7 @@ body.studio-pc .drawer-setting-page .setting-primary {
   padding: 0 22px;
   border: 0;
   border-radius: 11px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 14px;
@@ -2664,7 +2701,7 @@ body.studio-pc .web-camera-tabs button {
 body.studio-pc .studio-web-ota-tabs button.is-active,
 body.studio-pc .web-camera-tabs button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 4px rgba(17, 24, 28, 0.08);
 }
@@ -2727,7 +2764,7 @@ body.studio-pc .studio-web-option-pills button:hover {
 body.studio-pc .studio-web-option-pills button.is-selected {
   border-color: var(--studio-accent-line);
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
 }
 
@@ -2771,12 +2808,19 @@ body.studio-pc .studio-web-ota-hero-left {
   min-width: 0;
 }
 
+body.studio-pc .studio-web-ota-hero::after {
+  content: "";
+  flex: 0 0 120px;
+  height: 80px;
+  background: url("assets/scenes/firmware.webp") center / contain no-repeat;
+}
+
 body.studio-pc .studio-web-ota-icon {
   width: 46px;
   height: 46px;
   border-radius: 13px;
   background: var(--studio-white);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
   display: grid;
   place-items: center;
   flex: none;
@@ -2814,7 +2858,7 @@ body.studio-pc .studio-web-ota-pill {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-size: 11px;
   font-weight: var(--studio-weight-bold);
 }
@@ -2895,7 +2939,7 @@ body.studio-pc .studio-web-ota-check-row i {
   height: 22px;
   border-radius: 50%;
   background: var(--studio-accent-soft);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
   display: grid;
   place-items: center;
   flex: none;
@@ -3100,7 +3144,7 @@ body.studio-pc .device-terminal-command button {
   padding: 0 18px;
   border: 0;
   border-radius: 9px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 13px;
@@ -3185,7 +3229,7 @@ body.studio-pc .studio-web-entry-card button {
   height: 44px;
   border: 0;
   border-radius: 11px;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 14px;

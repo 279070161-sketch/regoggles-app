@@ -1,8 +1,11 @@
 :root {
-  /* Color roles shared by the mobile design and interactive prototype. */
+  /* Brand surfaces and foregrounds shared by mobile and PC. */
   --studio-accent: #8dc21f;
   --studio-accent-hover: color-mix(in srgb, var(--studio-accent) 88%, var(--studio-white));
-  --studio-accent-pressed: color-mix(in srgb, var(--studio-accent) 88%, var(--studio-ink));
+  --studio-accent-pressed: #79ab16;
+  --studio-accent-ink: #507600;
+  --studio-accent-icon: #689410;
+  --studio-action-fill: var(--studio-accent);
   --studio-on-accent: var(--studio-ink);
   --studio-accent-soft: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-white));
   --studio-accent-line: color-mix(in srgb, var(--studio-accent) 35%, var(--studio-white));
@@ -46,5 +49,9 @@
   --studio-text-section: 16px;
   --studio-text-title: 22px;
   --studio-weight-bold: 700;
+  --studio-motion-press: 90ms;
+  --studio-motion-dismiss: 140ms;
   --studio-motion-fast: 180ms;
+  --studio-motion-sheet: 240ms;
+  --studio-ease-out: cubic-bezier(.22, 1, .36, 1);
 }

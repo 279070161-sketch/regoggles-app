@@ -293,7 +293,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -430,7 +430,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
@@ -483,7 +483,7 @@
 }
 
 .studio .device-settings-screen.studio-settings .wifi-preference-options button.is-active .studio-icon {
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
 }
 
 .studio .device-settings-screen.studio-settings .wifi-preference-options button>span {
@@ -608,7 +608,7 @@
 
 .studio .device-settings-screen.studio-settings .studio-cam-tabs button.is-active {
   background: var(--studio-white);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
   box-shadow: 0 1px 4px rgba(17, 24, 28, 0.08);
 }
@@ -704,7 +704,7 @@
 .studio-cam-segment button.is-active {
   background: var(--studio-accent-soft);
   border-color: var(--studio-accent);
-  color: var(--studio-device-ink);
+  color: var(--studio-accent-ink);
   font-weight: var(--studio-weight-bold);
 }
 
@@ -989,7 +989,7 @@
 
 .studio .ota-screen.studio-ota .ota-hero {
   margin: 0;
-  padding: 22px 18px 20px;
+  padding: 12px 18px 16px;
   border: 0;
   border-radius: var(--studio-radius-panel);
   background: var(--studio-device-surface);
@@ -999,20 +999,11 @@
   text-align: center;
 }
 
-.studio .ota-screen.studio-ota .ota-version-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: var(--studio-accent);
-  color: var(--studio-on-accent);
-  display: grid;
-  place-items: center;
-  margin-bottom: 12px;
-}
-
-.studio .ota-screen.studio-ota .ota-version-icon .studio-icon {
-  width: 26px;
-  height: 26px;
+.studio .ota-screen.studio-ota .studio-ota-illustration {
+  width: 150px;
+  height: clamp(80px, 12svh, 100px);
+  object-fit: contain;
+  margin-bottom: 6px;
 }
 
 .studio .ota-screen.studio-ota .ota-hero>small {
@@ -1116,7 +1107,7 @@
 
 .studio .ota-screen.studio-ota .ota-checks>span.is-ready>i {
   background: var(--studio-accent-soft);
-  color: var(--studio-accent);
+  color: var(--studio-accent-icon);
 }
 
 .studio .ota-screen.studio-ota .ota-checks>span>i .studio-icon {
@@ -1193,7 +1184,7 @@
 
 .studio .ota-screen.studio-ota .ota-progress>div span.is-active {
   background: var(--studio-accent-soft);
-  color: var(--studio-on-accent);
+  color: var(--studio-accent-ink);
 }
 
 .studio .ota-screen.studio-ota .ota-primary {
@@ -1202,7 +1193,7 @@
   margin: 2px 0 0;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: 15px;
@@ -1263,17 +1254,11 @@
   flex-direction: column;
   gap: 12px;
   text-align: left;
-  animation: studio-sheet-rise 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .studio #rename-sheet[hidden],
 .studio #message-sheet[hidden] {
   display: none;
-}
-
-.studio.studio-card-embed #rename-sheet,
-.studio.studio-card-embed #message-sheet {
-  animation: none;
 }
 
 .studio #rename-sheet .sheet-handle,
@@ -1376,7 +1361,7 @@
   margin: 0;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: var(--studio-text-body);
@@ -1568,7 +1553,7 @@
   height: 46px;
   border: 0;
   border-radius: var(--studio-radius-control);
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   font-family: var(--studio-font);
   font-size: var(--studio-text-body);

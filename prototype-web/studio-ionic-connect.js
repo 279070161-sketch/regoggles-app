@@ -10,9 +10,14 @@ export async function installIonicConnect(icon) {
   const sheet = document.querySelector('#connect-sheet');
   if (!sheet) return;
 
-  // Replace all broken front cutout images with clean studio oblique render
+  // Keep the product render in the animated radar and connection states.
   for (const img of sheet.querySelectorAll('img[src*="regoggles_front"]')) {
-    img.src = img.closest('.prep-product') ? 'assets/regoggles-front-hq.png?v=2' : 'assets/regoggles-oblique.png';
+    if (img.closest('.prep-product')) {
+      img.src = 'assets/scenes/pair.webp';
+      img.alt = '手机与 reGoggles 眼镜配对';
+    } else {
+      img.src = 'assets/regoggles-oblique.png';
+    }
   }
 
   // Build layered precision radar inside .scan-rings
