@@ -15,7 +15,7 @@ html.studio-booting .preview-shell {
 }
 
 .studio .preview-shell {
-  transition: opacity 140ms ease;
+  transition: opacity var(--studio-motion-dismiss) ease;
 }
 
 .studio {
@@ -28,6 +28,96 @@ html.studio-booting .preview-shell {
 
 .studio .phone :is(button, input, select, textarea) {
   font-family: inherit;
+}
+
+/* Only primary surfaces consume this value. Keep status dots and progress independent. */
+@media (hover: hover) {
+  .studio button:enabled:hover {
+    --studio-action-fill: var(--studio-accent-hover);
+  }
+}
+
+.studio button:enabled:active {
+  --studio-action-fill: var(--studio-accent-pressed);
+}
+
+.studio :where(.primary-button, .sheet-primary, .ota-primary, .studio-tof-toggle,
+  .web-primary, .setting-primary, .web-wifi-actions button, .studio-web-entry-card button,
+  .web-ip-connect button, .web-device-access-dialog button, .device-terminal-command button,
+  [data-web-file-export], [data-action="export-selected"], [data-action="export-preview"]) {
+  transition: background-color var(--studio-motion-fast) ease, transform var(--studio-motion-fast) var(--studio-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio:not(.studio-card-embed) :is(.screen.is-active, .drawer-pane.is-active) {
+    animation: studio-reveal var(--studio-motion-fast) ease-out;
+  }
+
+  .studio:not(.studio-card-embed) :is([data-connect-step], [data-wifi-step], [data-settings-panel],
+    .studio-files-dock > section, .recording-badge, .dual-warning, .wifi-required):not([hidden]) {
+    animation: studio-arrive var(--studio-motion-fast) var(--studio-ease-out);
+  }
+
+  /* CSS owns the exit so closing never delays the next action. */
+  .studio:not(.studio-card-embed) .phone > :is(.scrim, .bottom-sheet, .mini-sheet) {
+    transition: opacity var(--studio-motion-fast) ease,
+                translate var(--studio-motion-sheet) var(--studio-ease-out);
+  }
+
+  .studio:not(.studio-card-embed) .phone > :is(.scrim, .bottom-sheet, .mini-sheet)[hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .studio:not(.studio-card-embed) .phone > :is(.bottom-sheet, .mini-sheet)[hidden] {
+    translate: 0 16px;
+  }
+
+  /* Do not leave the old sheet over a replacement that shares its scrim. */
+  @supports (transition-behavior: allow-discrete) {
+    .studio:not(.studio-card-embed) .phone:has(> .scrim[hidden]) > :is(.scrim, .bottom-sheet, .mini-sheet)[hidden] {
+      transition: opacity var(--studio-motion-dismiss) ease-in,
+                  translate var(--studio-motion-dismiss) ease-in,
+                  display var(--studio-motion-dismiss) allow-discrete;
+    }
+  }
+
+  @starting-style {
+    .studio:not(.studio-card-embed) .phone > :is(.scrim, .bottom-sheet, .mini-sheet) {
+      opacity: 0;
+    }
+    .studio:not(.studio-card-embed) .phone > :is(.bottom-sheet, .mini-sheet) {
+      translate: 0 24px;
+    }
+  }
+
+  .studio .capture-grid button > .studio-icon {
+    transition: scale var(--studio-motion-fast) var(--studio-ease-out),
+                background-color var(--studio-motion-fast), color var(--studio-motion-fast);
+  }
+
+  .studio .capture-grid button:enabled:active > .studio-icon {
+    scale: .93;
+    transition-duration: var(--studio-motion-press);
+  }
+
+  .studio:not(.studio-card-embed) :is(.record-control, [data-action="toggle-export"]) > .studio-icon,
+  .studio:not(.studio-card-embed) .success-mark {
+    animation: studio-settle var(--studio-motion-fast) var(--studio-ease-out);
+  }
+}
+
+@keyframes studio-reveal {
+  from { opacity: .72; }
+}
+
+@keyframes studio-arrive {
+  from { opacity: .35; translate: 0 5px; }
+}
+
+@keyframes studio-settle {
+  from { scale: .85; }
+  65% { scale: 1.035; }
 }
 
 .studio .studio-icon {
@@ -598,22 +688,10 @@ html.studio-booting .preview-shell {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: studio-camera-sheet-rise 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .studio :is(#camera-picker-sheet, #camera-param-sheet).studio-camera-sheet[hidden] {
   display: none;
-}
-
-@keyframes studio-camera-sheet-rise {
-  from {
-    transform: translateY(28px);
-    opacity: 0.6;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
 }
 
 .studio .studio-camera-sheet .sheet-handle {
@@ -704,6 +782,10 @@ html.studio-booting .preview-shell {
 .studio .studio-camera-option.is-selected {
   background: var(--studio-accent-soft);
   border-color: var(--studio-accent);
+}
+
+.studio .studio-camera-option.is-selected strong {
+  color: var(--studio-accent-ink);
 }
 
 .studio .studio-camera-option-copy {
@@ -959,7 +1041,7 @@ html.studio-booting .preview-shell {
   pointer-events: none;
   opacity: 0;
   transform: translateX(-50%) translateY(8px) scale(0.97);
-  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--studio-motion-fast) ease, transform var(--studio-motion-sheet) var(--studio-ease-out);
 }
 
 .studio :is(.settings-toast, .device-toast, #device-toast, .preview-toast)::before {
@@ -1412,10 +1494,11 @@ html.studio-booting .preview-shell {
   color: var(--studio-muted);
 }
 
-.studio .studio-file-library .files-empty-state svg {
-  width: 80px;
-  height: 80px;
-  margin-bottom: 4px;
+.studio .studio-file-library .files-empty-graphic {
+  width: 84px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
 
 .studio .studio-file-library .files-empty-state strong {
@@ -1511,6 +1594,12 @@ html.studio-booting .preview-shell {
   border-radius: 50%;
   color: var(--studio-device-ink);
   background: #dfe9ec;
+  transition: background-color var(--studio-motion-fast), color var(--studio-motion-fast);
+}
+
+.studio .studio-files-dock .export-task.is-paused>button {
+  color: var(--studio-accent-ink);
+  background: var(--studio-accent-soft);
 }
 
 .studio .studio-files-dock .export-task>button .studio-icon {
@@ -1572,7 +1661,7 @@ html.studio-booting .preview-shell {
 
 .studio .selection-toolbar [data-action="export-selected"],
 .studio .file-preview-sheet [data-action="export-preview"] {
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
 }
 
@@ -1600,7 +1689,7 @@ html.studio-booting .preview-shell {
 .studio .mini-sheet .primary-button,
 .studio .app-camera-form .primary-button {
   border-color: transparent;
-  background: var(--studio-accent);
+  background: var(--studio-action-fill);
   color: var(--studio-on-accent);
   border-radius: var(--studio-radius-control);
 }

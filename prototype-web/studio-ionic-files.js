@@ -4,6 +4,9 @@ function installFileList(screen) {
   const list = replaceElement(screen.querySelector('#file-list'), 'ion-list', {
     id: 'file-list', class: 'studio-ionic-list ionic-file-list', lines: 'none',
   });
+  list.querySelector('.files-empty-graphic')?.replaceWith(element('img', {
+    class: 'files-empty-graphic', src: 'assets/empty-folder-3d.png', alt: '',
+  }));
   for (const previous of list.querySelectorAll('.file-row')) {
     const row = replaceElement(previous, 'ion-item', {
       class: previous.className, button: '', detail: 'false', lines: 'none',
